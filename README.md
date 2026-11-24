@@ -22,6 +22,34 @@ k_l         = round(k_first · (k_last / k_first)^((l − 1) / (L − 1)))      
 
 The baseline is the UFO from *Are UFOs Real?* (github.com/fl97inc/are-ufos-real), a selective autoencoder trained alongside the network.
 
+### UFO baseline: changes from the paper
+
+These settings are unchanged from the paper:
+- the autoencoder: bottleneck 4, hidden 64, AE learning rate 1e-3;
+- λ 0.3;
+- selectivity 1 → 0.1 over 20k steps;
+- 50k steps.
+
+Four changes, found on the butterfly (8 seeds) and used for every CPPN result here:
+
+| setting | paper | here | why |
+|---|---|---|---|
+| output clamp (saturation, value) | hard clamp | straight-through clamp | the hard clamp kills the gradient, and colour greys out: colour kept 2/8 → 8/8 |
+| pixels per step | full image (65,536) | 4,096 | 10× faster; no loss once the clamp is straight-through |
+| λ warm-up | off before 1k, full by 5k | full from step 0 | early layers become symmetric while they form: 6/8 seeds |
+| initial weights | ×1 | ×0.5 | symmetry ≥ 0.9 on 8/8 seeds, independent of seed |
+
+- **Shared changes:** the clamp, the pixel count and the init apply to every method here (TC, UFO and no regulariser). Only the λ warm-up change is specific to the UFO.
+- **AE precision:** the AE also runs in bf16 for speed; its losses are within 2% of fp32.
+- **Blind grades** (1–5, butterfly / apple / skull):
+
+  | | butterfly | apple | skull |
+  |---|---|---|---|
+  | this version | 4.25 | 2.50 | 2.75 |
+  | paper's settings | 3.00 | 1.75 | 1.75 |
+
+- **Grokking:** uses the paper's code and settings unchanged.
+
 ## Results
 
 ### 1. Four-image comparison

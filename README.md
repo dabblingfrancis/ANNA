@@ -8,10 +8,15 @@ TC organises a network's internal representations without an external model. An 
 loss        = task + λ · (contraction + 0.06 · floor)
 contraction = mean over layers l, anchors a, teacher top-k_l neighbours b of ‖ĥ_a − ĥ_b‖²   (ĥ = L2-normalised layer activations)
 floor       = mean over neurons of relu(0.25 − std)
+k_l         = round(k_first · (k_last / k_first)^((l − 1) / (L − 1)))           (layer l = 1..L)
 ```
 
 - **Teacher:** a snapshot of the network at step 1k, then an EMA (0.999).
-- **Neighbours:** shrink with depth. "Top-k 128 → 5" means 128 neighbours in the first layer, falling geometrically to 5 in the last.
+- **Top-k depth schedule:** early layers contract over many neighbours (broad), deep layers over few (tight).
+  - "Top-k 128 → 5" means k_first = 128 and k_last = 5. It is used everywhere in this repo.
+  - On the 16-layer CPPN it gives 128, 103, 83, 67, 54, 43, 35, 28, 23, 18, 15, 12, 10, 8, 6, 5.
+  - On the 2-layer transformer it gives 128, 5.
+  - Code: `topk_schedule` in `tc/regularisers.py`.
 - **Anchors:** 512 per step, each searched against a pool of 1,024 samples.
 - **Strength λ:** ramps from 0 at step 1k to full at step 2k.
 

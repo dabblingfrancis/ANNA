@@ -1,17 +1,17 @@
 image	metric	tc_mean	ufo_mean	none_mean	tc_median	ufo_median	none_median	tc_better_seeds	wilcoxon_p
-butterfly	symmetry	0.9469	0.9134	0.8140	0.9542	0.9519	0.8258	7/16	0.706
-butterfly	early_symmetry	0.9218	0.8144	0.7409	0.9265	0.8460	0.7363	10/16	0.0934
-butterfly	image_mse	0.0533	0.0060	0.0038	0.0064	0.0059	0.0033	7/16	0.433
-skull	symmetry	0.8720	0.7845	0.6670	0.8954	0.8195	0.6931	10/16	0.144
-skull	early_symmetry	0.9254	0.7782	0.6384	0.9458	0.7800	0.6367	12/16	0.011
-skull	image_mse	0.0047	0.0048	0.0009	0.0044	0.0040	0.0008	7/16	0.669
-cat	symmetry	0.6177	0.6155	0.3683	0.6181	0.5907	0.3672	7/16	0.744
-cat	early_symmetry	0.6510	0.6953	0.5210	0.6161	0.6611	0.5219	6/16	0.404
-cat	image_mse	0.0120	0.0143	0.0111	0.0119	0.0138	0.0079	15/16	9.16e-05
-apple	symmetry	0.9741	0.9454	0.8177	0.9826	0.9744	0.8536	17/32	0.0984
-apple	early_symmetry	0.9484	0.8885	0.8112	0.9654	0.9737	0.8431	16/32	0.129
-apple	image_mse	0.0861	0.0531	0.1257	0.0531	0.0493	0.0560	11/32	0.065
-apple	keeps_colour	3	7	0					
-all	symmetry (pooled)							41/80	0.911
-all	early_symmetry (pooled)							44/80	0.434
-all	image_mse (pooled)							40/80	1
+butterfly	symmetry	0.9463	0.9134	0.8281	0.9572	0.9519	0.8374	7/16	0.528
+butterfly	early_symmetry	0.9076	0.8144	0.7496	0.9277	0.8460	0.7652	11/16	0.13
+butterfly	image_mse	0.0053	0.0060	0.0055	0.0050	0.0059	0.0056	10/16	0.323
+skull	symmetry	0.8863	0.7845	0.6743	0.8925	0.8195	0.7020	8/16	0.105
+skull	early_symmetry	0.9275	0.7782	0.6583	0.9500	0.7800	0.6712	11/16	0.025
+skull	image_mse	0.0045	0.0048	0.0210	0.0038	0.0040	0.0010	9/16	0.252
+cat	symmetry	0.6103	0.6155	0.3525	0.6015	0.5907	0.3586	7/16	0.86
+cat	early_symmetry	0.6310	0.6953	0.5185	0.6034	0.6611	0.5132	5/16	0.193
+cat	image_mse	0.0131	0.0143	0.0094	0.0123	0.0138	0.0077	14/16	0.00919
+apple	symmetry	0.9754	0.9443	0.8397	0.9827	0.9648	0.8632	45/64	4.65e-05
+apple	early_symmetry	0.9444	0.8969	0.8342	0.9595	0.9501	0.8574	35/64	0.017
+apple	image_mse	0.0519	0.0811	0.1297	0.0481	0.0513	0.0632	34/64	0.504
+apple	keeps_colour	19	17	0					
+all	symmetry (pooled)							67/112	0.0467
+all	early_symmetry (pooled)							62/112	0.299
+all	image_mse (pooled)							67/112	0.0467

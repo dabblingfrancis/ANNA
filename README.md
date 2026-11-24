@@ -1,7 +1,5 @@
 # TC: teacher contraction
 
-> **Status (2026-11-24):** the TC and no-regulariser arms of results 1–2 are being rerun without `torch.compile` (apple: 64 seeds). Their numbers below will be replaced. The UFO and grokking numbers are final.
-
 TC organises a network's internal representations without an external model. An EMA copy of the network (the teacher) picks each sample's nearest neighbours in every layer, and the network pulls those neighbours' normalised activations together. A variance floor stops neurons going flat.
 
 ```
@@ -57,7 +55,7 @@ Four changes, found on the butterfly (8 seeds) and used for every CPPN result he
 `results/images_summary.tsv`, `results/images_per_seed.tsv`
 
 - **Setup:** CPPNs (16 layers × 23 nodes) paint each image for 50k steps. Pairs share the same initial weights.
-- **Seeds:** 16–31; the apple uses 16–47, because whether it keeps its colour is close to a coin flip.
+- **Seeds:** 16–31; the apple uses 16–79 (64 seeds), because whether it keeps its colour varies a lot from run to run.
 - **TC:** λ 3, top-k 128 → 5 on every image. The floor is off on the apple, where it destroys the colour.
 - **UFO:** the paper's recipe: bottleneck 4, λ 0.3, selectivity 1 → 0.1 over 20k steps.
 
@@ -65,21 +63,27 @@ Each cell is TC / UFO / no regulariser. Symmetry values are means; image MSE val
 
 | image | symmetry | early-layer symmetry | image MSE (median) |
 |---|---|---|---|
-| butterfly | 0.95 / 0.91 / 0.81 | 0.92 / 0.81 / 0.74 | 0.0064 / 0.0059 / 0.0033 |
-| skull | 0.87 / 0.78 / 0.67 | **0.93 / 0.78** / 0.64 | 0.0044 / 0.0040 / 0.0008 |
-| cat | 0.62 / 0.62 / 0.37 | 0.65 / 0.70 / 0.52 | **0.0119 / 0.0138** / 0.0079 |
-| apple | 0.97 / 0.95 / 0.82 | 0.95 / 0.89 / 0.81 | 0.053 / 0.049 / 0.056 |
+| butterfly | 0.95 / 0.91 / 0.83 | 0.91 / 0.81 / 0.75 | 0.0050 / 0.0059 / 0.0056 |
+| skull | 0.89 / 0.78 / 0.67 | **0.93 / 0.78** / 0.66 | 0.0038 / 0.0040 / 0.0010 |
+| cat | 0.61 / 0.62 / 0.35 | 0.63 / 0.70 / 0.52 | **0.0123 / 0.0138** / 0.0077 |
+| apple | **0.98 / 0.94** / 0.84 | **0.94 / 0.90** / 0.83 | 0.048 / 0.051 / 0.063 |
 
-- **Significant differences (paired by seed, Wilcoxon):** only the two in bold.
-  - Skull, early-layer symmetry: TC ahead in 12/16 pairs, p = 0.011.
-  - Cat, image MSE: TC lower in 15/16 pairs, p < 0.001.
-- **Apple colour** (image MSE < 0.015): TC 3, UFO 7, no regulariser 0, out of 32 runs.
-- **Pooled over all 80 pairs:** TC is ahead in 41 on symmetry, 44 on early-layer symmetry and 40 on image MSE. None of these is significant.
-- **Failed runs are kept.** At this learning rate (3e-3, no decay), runs of every kind, including unregularised ones, sometimes diverge late:
-  - one TC butterfly run (final MSE 0.75);
-  - on the apple: 2 TC, 1 UFO and 6 unregularised runs (MSE ≈ 0.41).
+- **Significant differences (paired by seed, Wilcoxon):** the cells in bold, all in TC's favour.
+  - Skull, early-layer symmetry: TC ahead in 11/16 pairs, p = 0.025.
+  - Cat, image MSE: TC lower in 14/16 pairs, p = 0.009.
+  - Apple, symmetry: TC ahead in 45/64 pairs, p < 0.001.
+  - Apple, early-layer symmetry: TC ahead in 35/64 pairs, p = 0.017.
+  - No difference is significant in the UFO's favour.
+- **Apple colour** (image MSE < 0.015): TC 19, UFO 17, no regulariser 0, out of 64 runs.
+- **Pooled over all 112 pairs** (sign test):
+  - symmetry: TC ahead in 67, p = 0.047;
+  - early-layer symmetry: 62, p = 0.30;
+  - image MSE: TC lower in 67, p = 0.047.
+- **Failed runs are kept.** At this learning rate (3e-3, no decay), some runs diverge late (final MSE ≈ 0.3–0.4):
+  - apple: 12 unregularised, 7 UFO and 1 TC run;
+  - skull: 1 unregularised run.
 
-**Summary:** with a single setting, TC organises the network as much as the UFO does, with no second model.
+**Summary:** with a single setting, TC organises the network at least as much as the UFO does, at the same or lower image error, with no second model.
 
 ### 2. Cat
 
@@ -100,8 +104,8 @@ Settings:
 
 | | seed | image MSE | symmetry | early-layer symmetry | edges |
 |---|---|---|---|---|---|
-| TC, organised | 3 | 0.0122 | 0.82 | 0.90 | 8,096 |
-| TC, final | 3 | 0.0088 | 0.70 | 0.89 | 1,110 |
+| TC, organised | 3 | 0.0112 | 0.84 | 0.90 | 8,096 |
+| TC, final | 3 | 0.0088 | 0.59 | 0.81 | 1,027 |
 | UFO, organised | 2 | 0.0123 | 0.85 | 0.80 | 8,096 |
 | UFO, final | 2 | 0.0089 | 0.83 | 0.84 | 680 |
 

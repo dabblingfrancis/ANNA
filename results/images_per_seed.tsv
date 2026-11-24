@@ -1,20 +1,20 @@
 image	method	setting	seed	image_mse	symmetry	early_symmetry	keeps_colour
-butterfly	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	16	0.002728	0.9566	0.8937	
-butterfly	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	17	0.006191	0.9731	0.9829	
-butterfly	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	18	0.006157	0.9732	0.9824	
-butterfly	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	19	0.006286	0.9517	0.8632	
-butterfly	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	20	0.002866	0.9794	0.9850	
-butterfly	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	21	0.004463	0.9776	0.9880	
-butterfly	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	22	0.006035	0.9055	0.8294	
-butterfly	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	23	0.006801	0.9860	0.9922	
-butterfly	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	24	0.006568	0.9785	0.9799	
-butterfly	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	25	0.007232	0.8990	0.8630	
-butterfly	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	26	0.009699	0.9123	0.8615	
-butterfly	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	27	0.003293	0.9380	0.8606	
-butterfly	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	28	0.018023	0.9230	0.8850	
-butterfly	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	29	0.006708	0.9075	0.8347	
-butterfly	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	30	0.751807	0.9317	0.9593	
-butterfly	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	31	0.008417	0.9569	0.9874	
+butterfly	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	16	0.007065	0.9567	0.8666	
+butterfly	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	17	0.004763	0.9781	0.9803	
+butterfly	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	18	0.003957	0.9761	0.9886	
+butterfly	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	19	0.009098	0.9288	0.8444	
+butterfly	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	20	0.006504	0.9625	0.9854	
+butterfly	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	21	0.005710	0.9760	0.9848	
+butterfly	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	22	0.004706	0.9514	0.8532	
+butterfly	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	23	0.003180	0.9727	0.9858	
+butterfly	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	24	0.005803	0.9660	0.9737	
+butterfly	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	25	0.002952	0.9578	0.8676	
+butterfly	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	26	0.004154	0.9484	0.8817	
+butterfly	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	27	0.003523	0.9475	0.8701	
+butterfly	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	28	0.006361	0.9263	0.8799	
+butterfly	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	29	0.003719	0.7736	0.6024	
+butterfly	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	30	0.005148	0.9675	0.9821	
+butterfly	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	31	0.007973	0.9523	0.9757	
 butterfly	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	16	0.006990	0.9898	0.9967	
 butterfly	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	17	0.008965	0.9421	0.8262	
 butterfly	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	18	0.006945	0.8587	0.6778	
@@ -31,38 +31,38 @@ butterfly	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1
 butterfly	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	29	0.004848	0.9912	0.9817	
 butterfly	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	30	0.007892	0.6476	0.7140	
 butterfly	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	31	0.005692	0.7542	0.4780	
-butterfly	none	no regulariser	16	0.005739	0.8354	0.8607	
-butterfly	none	no regulariser	17	0.005402	0.8347	0.7438	
-butterfly	none	no regulariser	18	0.008418	0.8596	0.8768	
-butterfly	none	no regulariser	19	0.000887	0.7965	0.6035	
-butterfly	none	no regulariser	20	0.005703	0.8176	0.6889	
-butterfly	none	no regulariser	21	0.001393	0.8523	0.7226	
-butterfly	none	no regulariser	22	0.000611	0.8321	0.7915	
-butterfly	none	no regulariser	23	0.001097	0.7870	0.7396	
-butterfly	none	no regulariser	24	0.005012	0.9091	0.8592	
-butterfly	none	no regulariser	25	0.007953	0.6348	0.6226	
-butterfly	none	no regulariser	26	0.001221	0.8194	0.7256	
-butterfly	none	no regulariser	27	0.000651	0.7947	0.6368	
-butterfly	none	no regulariser	28	0.001623	0.8411	0.7976	
-butterfly	none	no regulariser	29	0.007827	0.8495	0.7330	
-butterfly	none	no regulariser	30	0.007017	0.7697	0.6638	
-butterfly	none	no regulariser	31	0.000887	0.7898	0.7885	
-skull	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	16	0.004101	0.8928	0.9320	
-skull	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	17	0.003651	0.9236	0.9529	
-skull	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	18	0.004433	0.7622	0.8426	
-skull	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	19	0.007783	0.7973	0.9411	
-skull	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	20	0.002578	0.9231	0.9548	
-skull	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	21	0.005229	0.8730	0.9438	
-skull	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	22	0.004812	0.8964	0.9695	
-skull	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	23	0.004448	0.8943	0.9562	
-skull	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	24	0.003844	0.8100	0.8690	
-skull	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	25	0.007054	0.8598	0.8983	
-skull	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	26	0.004042	0.7972	0.9477	
-skull	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	27	0.003923	0.9015	0.9702	
-skull	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	28	0.004310	0.9153	0.9596	
-skull	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	29	0.005579	0.8999	0.9193	
-skull	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	30	0.005498	0.8993	0.7877	
-skull	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	31	0.003807	0.9059	0.9615	
+butterfly	none	no regulariser	16	0.004552	0.8336	0.8400	
+butterfly	none	no regulariser	17	0.002601	0.8721	0.8640	
+butterfly	none	no regulariser	18	0.006067	0.8603	0.8872	
+butterfly	none	no regulariser	19	0.008301	0.7646	0.6027	
+butterfly	none	no regulariser	20	0.008349	0.8640	0.7302	
+butterfly	none	no regulariser	21	0.001710	0.8260	0.7651	
+butterfly	none	no regulariser	22	0.000740	0.8677	0.7945	
+butterfly	none	no regulariser	23	0.017986	0.7936	0.7857	
+butterfly	none	no regulariser	24	0.005890	0.7998	0.6776	
+butterfly	none	no regulariser	25	0.000756	0.7694	0.6761	
+butterfly	none	no regulariser	26	0.005400	0.8637	0.7652	
+butterfly	none	no regulariser	27	0.007026	0.8412	0.7119	
+butterfly	none	no regulariser	28	0.005163	0.8684	0.7665	
+butterfly	none	no regulariser	29	0.000415	0.8527	0.6941	
+butterfly	none	no regulariser	30	0.006053	0.7761	0.6201	
+butterfly	none	no regulariser	31	0.006241	0.7968	0.8125	
+skull	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	16	0.003142	0.9230	0.9370	
+skull	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	17	0.005528	0.8770	0.9533	
+skull	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	18	0.004122	0.8436	0.9468	
+skull	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	19	0.005100	0.9270	0.9568	
+skull	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	20	0.002900	0.8851	0.9587	
+skull	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	21	0.002889	0.8145	0.9561	
+skull	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	22	0.005718	0.8902	0.9534	
+skull	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	23	0.005972	0.9092	0.9378	
+skull	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	24	0.004612	0.9265	0.9677	
+skull	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	25	0.004029	0.9048	0.8540	
+skull	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	26	0.011089	0.8099	0.8028	
+skull	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	27	0.003497	0.9217	0.9558	
+skull	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	28	0.003274	0.8991	0.9401	
+skull	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	29	0.003172	0.8919	0.9367	
+skull	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	30	0.003070	0.8644	0.8181	
+skull	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	31	0.003204	0.8931	0.9647	
 skull	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	16	0.005946	0.9541	0.9261	
 skull	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	17	0.011774	0.7010	0.6291	
 skull	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	18	0.002266	0.9606	0.9644	
@@ -79,38 +79,38 @@ skull	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.
 skull	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	29	0.002879	0.8972	0.9434	
 skull	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	30	0.005252	0.3528	0.5193	
 skull	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	31	0.005150	0.6245	0.6287	
-skull	none	no regulariser	16	0.000797	0.7377	0.7150	
-skull	none	no regulariser	17	0.000666	0.6900	0.6216	
-skull	none	no regulariser	18	0.001396	0.6289	0.6011	
-skull	none	no regulariser	19	0.000560	0.6961	0.6787	
-skull	none	no regulariser	20	0.000465	0.5913	0.6107	
-skull	none	no regulariser	21	0.001059	0.7373	0.6378	
-skull	none	no regulariser	22	0.000362	0.6964	0.6446	
-skull	none	no regulariser	23	0.000559	0.7573	0.6459	
-skull	none	no regulariser	24	0.001741	0.6374	0.6434	
-skull	none	no regulariser	25	0.000958	0.5805	0.5484	
-skull	none	no regulariser	26	0.000716	0.5681	0.5777	
-skull	none	no regulariser	27	0.001143	0.4943	0.6050	
-skull	none	no regulariser	28	0.001324	0.7555	0.7242	
-skull	none	no regulariser	29	0.000500	0.6752	0.6356	
-skull	none	no regulariser	30	0.000812	0.7057	0.5667	
-skull	none	no regulariser	31	0.000617	0.7210	0.7573	
-cat	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	16	0.012610	0.4883	0.5543	
-cat	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	17	0.013585	0.6377	0.5132	
-cat	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	18	0.011108	0.4709	0.5438	
-cat	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	19	0.011168	0.5003	0.5283	
-cat	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	20	0.011150	0.5280	0.5484	
-cat	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	21	0.013491	0.6297	0.8034	
-cat	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	22	0.011165	0.6238	0.6244	
-cat	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	23	0.012186	0.7245	0.8456	
-cat	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	24	0.012194	0.6125	0.6078	
-cat	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	25	0.011502	0.5915	0.5522	
-cat	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	26	0.010321	0.5950	0.5155	
-cat	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	27	0.011216	0.7799	0.9129	
-cat	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	28	0.013083	0.6425	0.6747	
-cat	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	29	0.011592	0.7551	0.6365	
-cat	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	30	0.012458	0.5978	0.7018	
-cat	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	31	0.012529	0.7058	0.8537	
+skull	none	no regulariser	16	0.000593	0.7519	0.7353	
+skull	none	no regulariser	17	0.001096	0.7247	0.5917	
+skull	none	no regulariser	18	0.318910	0.7156	0.7390	
+skull	none	no regulariser	19	0.001383	0.7616	0.7504	
+skull	none	no regulariser	20	0.001146	0.6654	0.6801	
+skull	none	no regulariser	21	0.001019	0.7666	0.7233	
+skull	none	no regulariser	22	0.000329	0.6671	0.6831	
+skull	none	no regulariser	23	0.000831	0.5987	0.6265	
+skull	none	no regulariser	24	0.003191	0.7131	0.7000	
+skull	none	no regulariser	25	0.000448	0.6888	0.6304	
+skull	none	no regulariser	26	0.001440	0.4690	0.5302	
+skull	none	no regulariser	27	0.000864	0.4626	0.5862	
+skull	none	no regulariser	28	0.000470	0.6881	0.6764	
+skull	none	no regulariser	29	0.000669	0.7110	0.6471	
+skull	none	no regulariser	30	0.000939	0.7060	0.5663	
+skull	none	no regulariser	31	0.002643	0.6979	0.6661	
+cat	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	16	0.025550	0.5338	0.4670	
+cat	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	17	0.013400	0.6038	0.6040	
+cat	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	18	0.011739	0.5133	0.5669	
+cat	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	19	0.012934	0.6205	0.5660	
+cat	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	20	0.010949	0.5992	0.5626	
+cat	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	21	0.010991	0.5711	0.6746	
+cat	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	22	0.011987	0.5499	0.6860	
+cat	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	23	0.013885	0.6789	0.7452	
+cat	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	24	0.012927	0.6376	0.7035	
+cat	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	25	0.012318	0.7870	0.7954	
+cat	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	26	0.012250	0.5487	0.4932	
+cat	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	27	0.012351	0.7495	0.9058	
+cat	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	28	0.012169	0.5963	0.4764	
+cat	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	29	0.012223	0.6054	0.5889	
+cat	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	30	0.012750	0.6314	0.6582	
+cat	tc	TC strength 3, top-k 128->5 over depth, variance floor on (0.06)	31	0.011812	0.5377	0.6028	
 cat	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	16	0.013539	0.5769	0.8300	
 cat	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	17	0.013734	0.9424	0.9852	
 cat	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	18	0.015210	0.5768	0.6437	
@@ -127,54 +127,86 @@ cat	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 
 cat	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	29	0.013930	0.9257	0.9462	
 cat	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	30	0.016000	0.3611	0.3331	
 cat	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	31	0.013192	0.4341	0.5326	
-cat	none	no regulariser	16	0.007605	0.2727	0.5058	
-cat	none	no regulariser	17	0.013530	0.2957	0.4308	
-cat	none	no regulariser	18	0.008275	0.4399	0.5896	
-cat	none	no regulariser	19	0.009788	0.3388	0.4350	
-cat	none	no regulariser	20	0.006785	0.3188	0.5457	
-cat	none	no regulariser	21	0.014511	0.3144	0.4731	
-cat	none	no regulariser	22	0.006679	0.3727	0.5192	
-cat	none	no regulariser	23	0.008503	0.4492	0.5588	
-cat	none	no regulariser	24	0.008609	0.2954	0.4624	
-cat	none	no regulariser	25	0.017687	0.3617	0.5247	
-cat	none	no regulariser	26	0.006984	0.3793	0.4737	
-cat	none	no regulariser	27	0.007393	0.4672	0.5826	
-cat	none	no regulariser	28	0.040283	0.3838	0.5492	
-cat	none	no regulariser	29	0.006770	0.4071	0.5922	
-cat	none	no regulariser	30	0.006758	0.4354	0.4971	
-cat	none	no regulariser	31	0.007355	0.3607	0.5963	
-apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	16	0.052625	0.9989	0.9961	no
-apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	17	0.069390	0.9986	0.9958	no
-apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	18	0.055738	0.9601	0.9108	no
-apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	19	0.054084	0.9936	0.9838	no
-apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	20	0.047334	0.9804	0.9093	no
-apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	21	0.047022	0.9843	0.9398	no
-apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	22	0.084419	0.9858	0.9736	no
-apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	23	0.409548	0.9496	0.9695	no
-apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	24	0.050249	0.9839	0.9641	no
-apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	25	0.008184	0.9836	0.9516	yes
-apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	26	0.081369	0.9884	0.9695	no
-apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	27	0.045844	0.9936	0.9840	no
-apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	28	0.409548	0.9210	0.9486	no
-apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	29	0.055108	0.9958	0.9814	no
-apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	30	0.049442	0.9608	0.9667	no
-apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	31	0.144055	0.9964	0.9832	no
-apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	32	0.068391	0.8366	0.6530	no
-apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	33	0.007306	0.9839	0.9257	yes
-apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	34	0.055037	0.9813	0.9311	no
-apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	35	0.010292	0.9966	0.9889	yes
-apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	36	0.050755	0.9589	0.9243	no
-apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	37	0.033909	0.9962	0.9891	no
-apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	38	0.044854	0.9461	0.8871	no
-apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	39	0.283274	0.9817	0.9490	no
-apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	40	0.070637	0.9624	0.9483	no
-apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	41	0.053482	0.9758	0.9005	no
-apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	42	0.042863	0.9793	0.9446	no
-apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	43	0.043429	0.9644	0.9705	no
-apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	44	0.046779	0.9962	0.9912	no
-apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	45	0.088378	0.9875	0.9625	no
-apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	46	0.043521	0.9810	0.9894	no
-apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	47	0.147358	0.9691	0.9666	no
+cat	none	no regulariser	16	0.007825	0.3862	0.5053	
+cat	none	no regulariser	17	0.009012	0.3593	0.4846	
+cat	none	no regulariser	18	0.007102	0.3135	0.4811	
+cat	none	no regulariser	19	0.007876	0.3408	0.5218	
+cat	none	no regulariser	20	0.006735	0.2871	0.5206	
+cat	none	no regulariser	21	0.013465	0.2698	0.4588	
+cat	none	no regulariser	22	0.006666	0.3306	0.4909	
+cat	none	no regulariser	23	0.006842	0.3642	0.5058	
+cat	none	no regulariser	24	0.022885	0.3768	0.5423	
+cat	none	no regulariser	25	0.006806	0.4250	0.5655	
+cat	none	no regulariser	26	0.007063	0.3438	0.4880	
+cat	none	no regulariser	27	0.010309	0.4054	0.5389	
+cat	none	no regulariser	28	0.006473	0.3131	0.5497	
+cat	none	no regulariser	29	0.007591	0.3839	0.6188	
+cat	none	no regulariser	30	0.016176	0.3825	0.4937	
+cat	none	no regulariser	31	0.008012	0.3580	0.5294	
+apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	16	0.008723	0.9903	0.9550	yes
+apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	17	0.009883	0.9969	0.9891	yes
+apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	18	0.071603	0.9803	0.9936	no
+apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	19	0.054424	0.9946	0.9847	no
+apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	20	0.149770	0.9515	0.9439	no
+apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	21	0.026207	0.9906	0.9601	no
+apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	22	0.010683	0.9818	0.9540	yes
+apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	23	0.039201	0.9845	0.9624	no
+apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	24	0.048101	0.9493	0.9033	no
+apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	25	0.012599	0.9952	0.9825	yes
+apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	26	0.010714	0.9865	0.9459	yes
+apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	27	0.052202	0.9570	0.9196	no
+apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	28	0.060240	0.9760	0.9299	no
+apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	29	0.062990	0.9885	0.9590	no
+apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	30	0.060952	0.9882	0.9766	no
+apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	31	0.061230	0.9862	0.9509	no
+apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	32	0.090040	0.9906	0.9806	no
+apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	33	0.044228	0.9804	0.9376	no
+apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	34	0.058249	0.9556	0.9443	no
+apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	35	0.043323	0.9818	0.9356	no
+apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	36	0.051493	0.9516	0.8247	no
+apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	37	0.007084	0.9819	0.9369	yes
+apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	38	0.102213	0.9023	0.9348	no
+apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	39	0.027157	0.9572	0.8295	no
+apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	40	0.006501	0.9942	0.9746	yes
+apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	41	0.078436	0.9847	0.9828	no
+apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	42	0.409548	0.9573	0.9848	no
+apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	43	0.034690	0.9945	0.9776	no
+apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	44	0.056502	0.9635	0.8713	no
+apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	45	0.070452	0.9914	0.9836	no
+apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	46	0.009739	0.9961	0.9866	yes
+apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	47	0.219176	0.8327	0.8542	no
+apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	48	0.050952	0.9607	0.9049	no
+apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	49	0.074580	0.9920	0.9777	no
+apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	50	0.017274	0.9966	0.9847	no
+apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	51	0.048101	0.9811	0.9125	no
+apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	52	0.032708	0.9923	0.9771	no
+apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	53	0.042174	0.9687	0.9217	no
+apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	54	0.007746	0.9947	0.9904	yes
+apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	55	0.081291	0.9722	0.9012	no
+apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	56	0.050958	0.9815	0.9506	no
+apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	57	0.007815	0.9937	0.9885	yes
+apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	58	0.048126	0.9935	0.9721	no
+apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	59	0.048981	0.9128	0.7772	no
+apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	60	0.050279	0.9889	0.9699	no
+apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	61	0.049484	0.9919	0.9874	no
+apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	62	0.057297	0.9756	0.9650	no
+apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	63	0.062104	0.9676	0.9332	no
+apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	64	0.033553	0.9671	0.9488	no
+apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	65	0.010255	0.9966	0.9871	yes
+apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	66	0.004401	0.9774	0.9680	yes
+apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	67	0.009661	0.9929	0.9773	yes
+apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	68	0.049837	0.9912	0.9792	no
+apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	69	0.005999	0.9909	0.9721	yes
+apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	70	0.008385	0.9906	0.9640	yes
+apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	71	0.091298	0.9254	0.8054	no
+apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	72	0.003405	0.9812	0.9325	yes
+apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	73	0.033726	0.9746	0.9329	no
+apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	74	0.046421	0.9448	0.9120	no
+apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	75	0.169398	0.9835	0.9760	no
+apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	76	0.051013	0.9680	0.8567	no
+apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	77	0.006936	0.9933	0.9774	yes
+apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	78	0.011698	0.9989	0.9965	yes
+apple	tc	TC strength 3, top-k 128->5 over depth, variance floor off	79	0.005516	0.9743	0.8926	yes
 apple	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	16	0.090846	0.9823	0.9809	no
 apple	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	17	0.053507	0.9771	0.9825	no
 apple	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	18	0.047257	0.9550	0.9117	no
@@ -207,35 +239,99 @@ apple	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.
 apple	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	45	0.053741	0.9931	0.9886	no
 apple	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	46	0.088828	0.8849	0.7122	no
 apple	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	47	0.002952	0.9711	0.8759	yes
-apple	none	no regulariser	16	0.070359	0.8255	0.7712	no
-apple	none	no regulariser	17	0.409548	0.9427	0.9485	no
-apple	none	no regulariser	18	0.050554	0.7997	0.7481	no
-apple	none	no regulariser	19	0.059256	0.8642	0.8950	no
-apple	none	no regulariser	20	0.044918	0.8691	0.8571	no
-apple	none	no regulariser	21	0.052579	0.7683	0.7450	no
-apple	none	no regulariser	22	0.043007	0.7582	0.7248	no
-apple	none	no regulariser	23	0.056848	0.8545	0.7553	no
-apple	none	no regulariser	24	0.055094	0.8376	0.8178	no
-apple	none	no regulariser	25	0.032204	0.8086	0.7421	no
-apple	none	no regulariser	26	0.045368	0.9080	0.8686	no
-apple	none	no regulariser	27	0.409548	0.9353	0.9502	no
-apple	none	no regulariser	28	0.038495	0.9512	0.9099	no
-apple	none	no regulariser	29	0.049866	0.6968	0.6361	no
-apple	none	no regulariser	30	0.409548	0.9335	0.9140	no
-apple	none	no regulariser	31	0.044407	0.8574	0.8731	no
-apple	none	no regulariser	32	0.143998	0.1922	0.4499	no
-apple	none	no regulariser	33	0.081388	0.8106	0.7298	no
-apple	none	no regulariser	34	0.409548	0.9290	0.8683	no
-apple	none	no regulariser	35	0.054156	0.8907	0.8352	no
-apple	none	no regulariser	36	0.036920	0.8872	0.8699	no
-apple	none	no regulariser	37	0.059255	0.8898	0.8756	no
-apple	none	no regulariser	38	0.052242	0.8224	0.8550	no
-apple	none	no regulariser	39	0.140234	0.6252	0.7353	no
-apple	none	no regulariser	40	0.409548	0.9410	0.9290	no
-apple	none	no regulariser	41	0.073136	0.7865	0.8727	no
-apple	none	no regulariser	42	0.063167	0.7750	0.7208	no
-apple	none	no regulariser	43	0.409548	0.8422	0.8290	no
-apple	none	no regulariser	44	0.076547	0.8527	0.8237	no
-apple	none	no regulariser	45	0.043197	0.5670	0.6195	no
-apple	none	no regulariser	46	0.047875	0.8561	0.8511	no
-apple	none	no regulariser	47	0.049474	0.8869	0.9382	no
+apple	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	48	0.409548	0.9254	0.8958	no
+apple	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	49	0.052003	0.9266	0.9293	no
+apple	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	50	0.409548	0.9522	0.9897	no
+apple	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	51	0.409548	0.9492	0.9915	no
+apple	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	52	0.004838	0.9565	0.8404	yes
+apple	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	53	0.048455	0.9918	0.9889	no
+apple	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	54	0.056634	0.8728	0.8031	no
+apple	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	55	0.079333	0.9211	0.8380	no
+apple	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	56	0.009040	0.9981	0.9984	yes
+apple	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	57	0.177460	0.9681	0.9837	no
+apple	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	58	0.003866	0.9741	0.8706	yes
+apple	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	59	0.060623	0.8935	0.6683	no
+apple	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	60	0.054230	0.9207	0.8828	no
+apple	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	61	0.005980	0.9963	0.9987	yes
+apple	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	62	0.053414	0.9913	0.9932	no
+apple	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	63	0.043532	0.9355	0.9146	no
+apple	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	64	0.054512	0.8655	0.9451	no
+apple	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	65	0.409548	0.9554	0.9949	no
+apple	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	66	0.039641	0.8042	0.6970	no
+apple	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	67	0.010607	0.9593	0.8264	yes
+apple	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	68	0.008148	0.9904	0.9550	yes
+apple	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	69	0.003803	0.9198	0.7521	yes
+apple	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	70	0.052421	0.9775	0.9093	no
+apple	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	71	0.054527	0.8346	0.6368	no
+apple	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	72	0.409548	0.9418	0.9143	no
+apple	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	73	0.409548	0.9538	0.9789	no
+apple	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	74	0.058828	0.8912	0.9654	no
+apple	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	75	0.005121	0.9664	0.8645	yes
+apple	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	76	0.004526	0.9950	0.9949	yes
+apple	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	77	0.047558	0.9931	0.9819	no
+apple	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	78	0.035603	0.9657	0.9689	no
+apple	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	79	0.009491	0.9963	0.9978	yes
+apple	none	no regulariser	16	0.030585	0.5964	0.5729	no
+apple	none	no regulariser	17	0.063800	0.8883	0.8253	no
+apple	none	no regulariser	18	0.072783	0.6035	0.6391	no
+apple	none	no regulariser	19	0.054559	0.9231	0.8506	no
+apple	none	no regulariser	20	0.042451	0.9310	0.9034	no
+apple	none	no regulariser	21	0.054819	0.9116	0.8068	no
+apple	none	no regulariser	22	0.409548	0.9458	0.9429	no
+apple	none	no regulariser	23	0.119997	0.2912	0.5373	no
+apple	none	no regulariser	24	0.142947	0.8361	0.9285	no
+apple	none	no regulariser	25	0.046504	0.9088	0.9723	no
+apple	none	no regulariser	26	0.085888	0.7880	0.7992	no
+apple	none	no regulariser	27	0.059580	0.8329	0.9093	no
+apple	none	no regulariser	28	0.066506	0.8014	0.8303	no
+apple	none	no regulariser	29	0.409548	0.9411	0.9462	no
+apple	none	no regulariser	30	0.044718	0.9051	0.9463	no
+apple	none	no regulariser	31	0.036025	0.8613	0.8546	no
+apple	none	no regulariser	32	0.057224	0.8177	0.8460	no
+apple	none	no regulariser	33	0.409548	0.8876	0.8891	no
+apple	none	no regulariser	34	0.409548	0.9336	0.9109	no
+apple	none	no regulariser	35	0.093804	0.4032	0.5920	no
+apple	none	no regulariser	36	0.054322	0.8906	0.8768	no
+apple	none	no regulariser	37	0.056196	0.8077	0.6812	no
+apple	none	no regulariser	38	0.077170	0.7347	0.8423	no
+apple	none	no regulariser	39	0.042652	0.7809	0.6318	no
+apple	none	no regulariser	40	0.409548	0.9257	0.8728	no
+apple	none	no regulariser	41	0.048953	0.8822	0.8870	no
+apple	none	no regulariser	42	0.078982	0.8145	0.9056	no
+apple	none	no regulariser	43	0.409548	0.9271	0.8491	no
+apple	none	no regulariser	44	0.409548	0.9359	0.9011	no
+apple	none	no regulariser	45	0.057961	0.7247	0.7507	no
+apple	none	no regulariser	46	0.038468	0.9273	0.8496	no
+apple	none	no regulariser	47	0.129179	0.8704	0.9510	no
+apple	none	no regulariser	48	0.062540	0.7590	0.8603	no
+apple	none	no regulariser	49	0.409548	0.9487	0.9753	no
+apple	none	no regulariser	50	0.069897	0.8850	0.8966	no
+apple	none	no regulariser	51	0.409548	0.9265	0.8970	no
+apple	none	no regulariser	52	0.076500	0.9181	0.8944	no
+apple	none	no regulariser	53	0.064806	0.8652	0.7901	no
+apple	none	no regulariser	54	0.037710	0.8358	0.7648	no
+apple	none	no regulariser	55	0.062678	0.8345	0.8323	no
+apple	none	no regulariser	56	0.052078	0.9644	0.9468	no
+apple	none	no regulariser	57	0.054009	0.9125	0.9559	no
+apple	none	no regulariser	58	0.409548	0.7720	0.7302	no
+apple	none	no regulariser	59	0.050726	0.8120	0.6754	no
+apple	none	no regulariser	60	0.061840	0.7393	0.8854	no
+apple	none	no regulariser	61	0.064061	0.9693	0.9311	no
+apple	none	no regulariser	62	0.067003	0.9046	0.9186	no
+apple	none	no regulariser	63	0.049922	0.9213	0.9105	no
+apple	none	no regulariser	64	0.121506	0.8571	0.9064	no
+apple	none	no regulariser	65	0.180122	0.7725	0.8233	no
+apple	none	no regulariser	66	0.056730	0.9396	0.9210	no
+apple	none	no regulariser	67	0.059176	0.9117	0.8989	no
+apple	none	no regulariser	68	0.409548	0.9224	0.9111	no
+apple	none	no regulariser	69	0.047242	0.8333	0.8072	no
+apple	none	no regulariser	70	0.040890	0.8607	0.7041	no
+apple	none	no regulariser	71	0.047629	0.7996	0.7686	no
+apple	none	no regulariser	72	0.409548	0.9438	0.9297	no
+apple	none	no regulariser	73	0.069774	0.8286	0.7652	no
+apple	none	no regulariser	74	0.033403	0.7456	0.6310	no
+apple	none	no regulariser	75	0.044595	0.7777	0.7527	no
+apple	none	no regulariser	76	0.076623	0.9199	0.9085	no
+apple	none	no regulariser	77	0.043751	0.8463	0.8386	no
+apple	none	no regulariser	78	0.058047	0.8387	0.7823	no
+apple	none	no regulariser	79	0.077363	0.7480	0.6726	no

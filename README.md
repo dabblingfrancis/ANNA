@@ -19,7 +19,7 @@ The baseline is the UFO from *Are UFOs Real?* (github.com/fl97inc/are-ufos-real)
 
 ## Results
 
-### 1. Four images, one setting
+### 1. Four-image comparison
 
 `results/images_summary.tsv`, `results/images_per_seed.tsv`
 
@@ -48,7 +48,7 @@ Each cell is TC / UFO / no regulariser. Symmetry values are means; image MSE val
 
 **Summary:** with a single setting, TC organises the network as much as the UFO does, with no second model.
 
-### 2. The cat
+### 2. Cat
 
 `results/cat_stages.tsv`
 

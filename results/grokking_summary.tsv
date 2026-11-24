@@ -1,0 +1,7 @@
+weight_decay	arm	modality	seeds	grokked	median_steps	min	max
+0.0	TC (strength 3, top-k 128->5)	attention	8	7	122500	32000	165000
+0.0	paper's UFO	attention	8	8	30000	8000	75000
+0.03	TC (strength 3, top-k 128->5)	attention	8	8	27500	15000	54000
+0.03	paper's UFO	attention	8	8	15500	8000	29000
+0.03	paper's UFO	mlp	8	8	30000	18000	64000
+0.03	weight decay only		8	8	104500	82000	129000

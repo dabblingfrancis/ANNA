@@ -59,8 +59,8 @@ class UFO(torch.nn.Module):
 
     @staticmethod
     def terms(F, k, W, B):
-        """F [S, L, n, C]; k: 0-d tensor, samples per layer the AE trains on; W, B: the AE's parameters (passed explicitly so
-        torch.compile keeps their gradients). -> (network's reconstruction error [S], AE loss [S])."""
+        """F [S, L, n, C]; k: 0-d tensor, samples per layer the AE trains on; W, B: the AE's parameters.
+        -> (network's reconstruction error [S], AE loss [S])."""
         S, L, n, C = F.shape
         Z = (F - F.mean(2, keepdim=True)) / F.std(2, keepdim=True, unbiased=False).clamp_min(1e-6)
         R = Z.reshape(S, L * n, C)

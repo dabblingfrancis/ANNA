@@ -31,7 +31,6 @@ p.add_argument("--resume", default=None, help="comma-separated run dirs, one per
 p.add_argument("--prune", type=float, default=0, help="with --resume: drop edges with |w| x RMS(source) below this, keep wiring fixed")
 p.add_argument("--sparsity", type=float, default=0, help="edge log-sum penalty weight: sum log(1 + |w| / 0.03)")
 p.add_argument("--sparsity_ramp", default="0,20000")
-p.add_argument("--compile", type=int, default=1)
 a = p.parse_args()
 
 dev = "cuda"
@@ -108,7 +107,6 @@ def loss_fn(theta, teacher, uW, uB, x, y, lam, k_sel, gr):
     return total.sum(), mse.detach(), aux.detach()
 
 
-step = torch.compile(loss_fn, dynamic=False) if a.compile and a.method != "ufo" else loss_fn  # UFO runs eager: compile breaks its AE gradients with several seeds
 dirs = [f"{a.out}/s{s}" for s in seeds]
 for d in dirs:
     os.makedirs(d, exist_ok=True)
@@ -132,7 +130,7 @@ for t in range(a.steps + 1):
     frac = s1 if t >= s_steps else s0 + (s1 - s0) * t / s_steps
     k_sel = torch.tensor(max(1, round(frac * x.shape[0])), device=dev)
     gr = 0.0 if t < g0 else 1.0 if t >= g1 else (t - g0) / (g1 - g0)
-    total, mse, aux = step(theta, teacher, list(ufo.W), list(ufo.B), x, y, torch.tensor(lam_at(t), device=dev), k_sel, torch.tensor(gr, device=dev))
+    total, mse, aux = loss_fn(theta, teacher, list(ufo.W), list(ufo.B), x, y, torch.tensor(lam_at(t), device=dev), k_sel, torch.tensor(gr, device=dev))
     opt.zero_grad(set_to_none=True); opt_u.zero_grad(set_to_none=True)
     total.backward()
     if t % 10000 == 0:

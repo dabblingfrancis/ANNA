@@ -1,5 +1,7 @@
 # TC: teacher contraction
 
+> **Status (2026-11-24):** the TC and no-regulariser arms of results 1–2 are being rerun without `torch.compile` (apple: 64 seeds). Their numbers below will be replaced. The UFO and grokking numbers are final.
+
 TC organises a network's internal representations without an external model. An EMA copy of the network (the teacher) picks each sample's nearest neighbours in every layer, and the network pulls those neighbours' normalised activations together. A variance floor stops neurons going flat.
 
 ```

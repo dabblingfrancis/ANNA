@@ -98,16 +98,19 @@ Each method runs the same five stages:
 
 Settings:
 
-- **TC:** λ 3 → 1.5 → 0.6, top-k 128 → 5, sparsity 3.3e-6.
-- **UFO:** λ 0.1 → 0.05 → 0.02, sparsity 1.1e-5.
+- **TC:** λ 3 → 1.5 → 0.6, top-k 128 → 5, sparsity 2e-5. Polish and sparsify at learning rate 1e-3: at 3e-3 TC's polish is unstable, and the final symmetry was 0.59.
+- **UFO:** λ 0.1 → 0.05 → 0.02, sparsity 1.1e-5, learning rate 3e-3.
+- **Both:** organise at learning rate 3e-3; refine at 1e-4.
 - Sparsity is used only on the cat.
 
 | | seed | image MSE | symmetry | early-layer symmetry | edges |
 |---|---|---|---|---|---|
 | TC, organised | 3 | 0.0112 | 0.84 | 0.90 | 8,096 |
-| TC, final | 3 | 0.0088 | 0.59 | 0.81 | 1,027 |
+| TC, final | 3 | 0.0092 | 0.85 | 0.95 | 777 |
 | UFO, organised | 2 | 0.0123 | 0.85 | 0.80 | 8,096 |
 | UFO, final | 2 | 0.0089 | 0.83 | 0.84 | 680 |
+
+At about the same sparsity, the final TC cat matches the UFO cat on image error and is more symmetric, most clearly in the early layers.
 
 ### 3. Grokking
 

@@ -1,4 +1,4 @@
-"""Teacher contraction (TC) and the paper's UFO (selective intercomponent autoencoder)."""
+"""ANNA (Activation Nearest-Neighbour Alignment) and the paper's UFO (selective intercomponent autoencoder)."""
 import math
 import torch
 import torch.nn.functional as Fn
@@ -9,29 +9,24 @@ def topk_schedule(k_first, k_last, L):
     return [round(math.exp(math.log(k_first) + l / max(1, L - 1) * (math.log(k_last) - math.log(k_first)))) for l in range(L)]
 
 
-def tc_terms(F, Ft, ks, all_layers=False, anchors=512, pool=1024, floor=0.25):
-    """F, Ft: student / teacher activations [S, L, n, C]. Returns contraction and variance floor, each [S].
-    Each anchor's ks[l] nearest pool samples by teacher cosine (no gradient); the student's L2-normalised activations of
-    those pairs are pulled together. all_layers: rank neighbours once on all layers' teacher activations concatenated."""
+def anna_loss(F, ks, anchors=512, pool=1024):
+    """F: activations [S, L, n, C] -> ANNA loss [S]. Per layer: batch-normalise each dim over the batch, L2-normalise each sample,
+    pick each anchor's ks[l] nearest pool samples by cosine (no gradient) and pull their vectors together."""
     S, L, n, C = F.shape
     idx = torch.randperm(n, device=F.device)[:pool]
     anc = idx[:anchors]
-    Sn = Fn.normalize(F, dim=-1, eps=1e-8)
-    with torch.no_grad():
-        Tn = Fn.normalize(Ft, dim=-1, eps=1e-8)
-        if all_layers:
-            Tc = Fn.normalize(Tn.permute(0, 2, 1, 3).reshape(S, n, L * C), dim=-1, eps=1e-8)
-            sim_all = Tc[:, anc] @ Tc[:, idx].transpose(1, 2)
+    ar = torch.arange(anchors, device=F.device)
+    Z = Fn.normalize((F - F.mean(2, keepdim=True)) / F.std(2, keepdim=True, unbiased=False).clamp_min(1e-6), dim=-1, eps=1e-8)
     con = 0.0
     for l in range(L):
         with torch.no_grad():
-            sim = sim_all.clone() if all_layers else Tn[:, l, anc] @ Tn[:, l, idx].transpose(1, 2)
-            sim[:, torch.arange(anchors), torch.arange(anchors)] = -2.0
+            sim = Z[:, l, anc] @ Z[:, l, idx].transpose(1, 2)
+            sim[:, ar, ar] = -2.0
             nb = idx[sim.topk(min(ks[l], pool - 1), dim=2).indices]
-        a = Sn[:, l, anc]
-        b = torch.gather(Sn[:, l], 1, nb.reshape(S, -1, 1).expand(-1, -1, C)).reshape(S, anchors, -1, C)
+        a = Z[:, l, anc]
+        b = torch.gather(Z[:, l], 1, nb.reshape(S, -1, 1).expand(-1, -1, C)).reshape(S, anchors, -1, C)
         con = con + ((a[:, :, None] - b) ** 2).sum(-1).mean((1, 2))
-    return con / L, Fn.relu(floor - F.std(2, unbiased=False)).mean((1, 2))
+    return con / L
 
 
 class UFO(torch.nn.Module):

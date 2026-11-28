@@ -1,5 +1,7 @@
 # ANNA: activation nearest-neighbour alignment
 
+Blog post: [Beautiful on the Inside](https://the-puzzler.github.io/blog/beautiful-on-the-inside/)
+
 ANNA organises a network's internal representations without an external model. In each layer it:
 
 1. batch-normalises the activations over the batch;

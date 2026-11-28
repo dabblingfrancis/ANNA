@@ -23,6 +23,8 @@ p.add_argument("--ramp", default="1000,2000", help="regulariser off before the f
 p.add_argument("--sel", default="1.0,0.1,20000", help="UFO selectivity: start, end fraction, steps")
 p.add_argument("--ufo_lr", type=float, default=1e-3)
 p.add_argument("--resume", default=None, help="comma-separated run dirs, one per seed")
+p.add_argument("--snapshots", type=int, default=0, help="save weights during training (every 25 steps to 2k, 100 to 10k, then 500) to snapshots.pt")
+p.add_argument("--snap_offset", type=int, default=0, help="global step of this run's step 0, for snapshots")
 a = p.parse_args()
 
 dev = "cuda"
@@ -77,7 +79,11 @@ for d in dirs:
     os.makedirs(d, exist_ok=True)
     json.dump(vars(a), open(f"{d}/args.json", "w"), indent=1)
 logs = [[] for _ in seeds]
+snap_at = set(range(0, 2001, 25)) | set(range(2000, 10001, 100)) | set(range(10000, a.steps + 1, 500)) | {a.steps} if a.snapshots else set()
+snaps = []
 for t in range(a.steps + 1):
+    if t in snap_at:
+        snaps.append((a.snap_offset + t, [q.detach().cpu().clone() for q in theta]))
     if a.npix:
         i = torch.randperm(N, device=dev)[:a.npix]
         x, y = x_full[i], y_full[i]
@@ -106,6 +112,8 @@ for t in range(a.steps + 1):
         opt_u.step()
 
 for j, d in enumerate(dirs):
+    if snaps:
+        torch.save(dict(steps=[t for t, _ in snaps], theta=[[w[j] for w in th] for _, th in snaps]), f"{d}/snapshots.pt")
     torch.save(dict(theta=[q[j].detach().cpu() for q in theta], ufo=[q[j].detach().cpu() for q in ufo.parameters()]), f"{d}/final.pt")
     json.dump(logs[j], open(f"{d}/log.json", "w"))
 mse, sym, early = (torch.cat(v) for v in zip(*[cppn.metrics([q[j:j + 1].detach() for q in theta], a.target) for j in range(S)]))

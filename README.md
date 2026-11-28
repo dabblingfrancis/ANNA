@@ -76,6 +76,9 @@ The organise strength is ANNA 0.3 and UFO 0.1.
 |---|---|---|---|
 | ANNA cat | 0.0063 | **0.87** | **0.99** |
 | UFO cat | 0.0062 | 0.83 | 0.74 |
+| *reference:* no regulariser, same seed and total steps | 0.0049 | 0.34 | 0.52 |
+
+The reference comes from `experiments/video.sh`, which also produces the during-training frames.
 
 ### 3. Grokking
 
@@ -100,10 +103,13 @@ bash experiments/images.sh      # result 1
 bash experiments/cat.sh         # result 2
 git clone https://github.com/fl97inc/are-ufos-real third_party/are-ufos-real
 bash experiments/grok.sh        # result 3
+bash experiments/video.sh       # during-training frames + the unregularised cat
 ```
 
 - **Outputs:** each script writes its runs to `runs/` and its tables to `results/`.
 - **Reproducibility:** training is chaotic, so a rerun matches in distribution, not seed by seed.
+- **Offset check:** `python analysis/offset_share.py ANNA:runs/images/<image>/anna UFO:runs/images/<image>/ufo none:runs/images/<image>/none`.
+- **Old TC** (for the offset comparison) is commit `1b0cecd`: run its `experiments/images.sh`, then point `analysis/offset_share.py` at its TC runs.
 
 ## Files
 
@@ -114,7 +120,7 @@ bash experiments/grok.sh        # result 3
 | `anna/train.py` | CPPN trainer: ANNA, UFO or none; `--resume` for polish stages |
 | `grok/anna_grok.py` | grokking: the paper's code for weight decay and the UFO, plus ANNA on the same representation |
 | `experiments/` | one script per result |
-| `analysis/`, `grok/summary.py` | turn runs into the `results/` tables |
+| `analysis/`, `grok/summary.py` | turn runs into the `results/` tables; `video.py` renders frames, `offset_share.py` checks for a shared offset |
 
 ## Metrics
 

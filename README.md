@@ -20,7 +20,6 @@ k_l   = round(k_first · (k_last / k_first)^((l − 1) / (L − 1)))
 - **Neighbour search:** 512 anchors per step, each searched against a pool of 1,024 samples.
 - **Strength:** λ is off for the first 1k steps and ramps to full by step 2k.
 - **What it doesn't use:** no teacher network, no variance floor, no anti-collapse term.
-- Formerly called TC. TC compared raw activations, and they could all collapse onto one shared offset. Batch norm removes that.
 
 | | strength λ | top-k k_first → k_last |
 |---|---|---|

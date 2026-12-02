@@ -1,0 +1,145 @@
+image	method	setting	seed	image_mse	symmetry	early_symmetry
+butterfly	anna	ANNA strength 0.3, top-k 128->5 over depth	16	0.003061	0.9866	0.9985
+butterfly	anna	ANNA strength 0.3, top-k 128->5 over depth	17	0.008243	0.9775	0.9973
+butterfly	anna	ANNA strength 0.3, top-k 128->5 over depth	18	0.015871	0.9507	0.8961
+butterfly	anna	ANNA strength 0.3, top-k 128->5 over depth	19	0.003750	0.6043	0.5565
+butterfly	anna	ANNA strength 0.3, top-k 128->5 over depth	20	0.002165	0.9852	0.9547
+butterfly	anna	ANNA strength 0.3, top-k 128->5 over depth	21	0.005740	0.9113	0.7219
+butterfly	anna	ANNA strength 0.3, top-k 128->5 over depth	22	0.002642	0.9034	0.7149
+butterfly	anna	ANNA strength 0.3, top-k 128->5 over depth	23	0.001520	0.9688	0.9179
+butterfly	anna	ANNA strength 0.3, top-k 128->5 over depth	24	0.104946	0.9997	0.9999
+butterfly	anna	ANNA strength 0.3, top-k 128->5 over depth	25	0.002028	0.9711	0.8831
+butterfly	anna	ANNA strength 0.3, top-k 128->5 over depth	26	0.006348	0.7264	0.5573
+butterfly	anna	ANNA strength 0.3, top-k 128->5 over depth	27	0.002873	0.9952	0.9969
+butterfly	anna	ANNA strength 0.3, top-k 128->5 over depth	28	0.002021	0.9718	0.9094
+butterfly	anna	ANNA strength 0.3, top-k 128->5 over depth	29	0.002622	0.9652	0.8988
+butterfly	anna	ANNA strength 0.3, top-k 128->5 over depth	30	0.002331	0.9700	0.8882
+butterfly	anna	ANNA strength 0.3, top-k 128->5 over depth	31	0.010226	0.9616	0.9972
+butterfly	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	16	0.006570	0.9864	0.9973
+butterfly	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	17	0.004634	0.9759	0.9965
+butterfly	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	18	0.011637	0.9934	0.9967
+butterfly	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	19	0.104946	1.0000	1.0000
+butterfly	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	20	0.005033	0.9854	0.9982
+butterfly	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	21	0.008998	0.9859	0.9954
+butterfly	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	22	0.104946	0.5273	0.6801
+butterfly	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	23	0.007400	0.9902	0.9960
+butterfly	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	24	0.004780	0.9889	0.9824
+butterfly	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	25	0.005339	0.9477	0.8366
+butterfly	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	26	0.010075	0.9764	0.9155
+butterfly	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	27	0.004037	0.6242	0.5218
+butterfly	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	28	0.003866	0.9662	0.8830
+butterfly	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	29	0.005944	0.9903	0.9968
+butterfly	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	30	0.751807	0.2554	0.3343
+butterfly	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	31	0.005239	0.8246	0.4356
+butterfly	none	no regulariser	16	0.104946	0.4970	0.4927
+butterfly	none	no regulariser	17	0.104946	0.8352	0.6157
+butterfly	none	no regulariser	18	0.000615	0.6831	0.6984
+butterfly	none	no regulariser	19	0.104946	0.6133	0.5920
+butterfly	none	no regulariser	20	0.001217	0.7819	0.7257
+butterfly	none	no regulariser	21	0.104946	0.7747	0.5947
+butterfly	none	no regulariser	22	0.104946	0.4793	0.5210
+butterfly	none	no regulariser	23	0.178130	0.4197	0.6245
+butterfly	none	no regulariser	24	0.104946	0.5895	0.8220
+butterfly	none	no regulariser	25	0.005710	0.6648	0.6989
+butterfly	none	no regulariser	26	0.104946	0.7559	0.6092
+butterfly	none	no regulariser	27	0.104946	0.4857	0.5297
+butterfly	none	no regulariser	28	0.001643	0.8750	0.7778
+butterfly	none	no regulariser	29	0.104946	0.6133	0.5955
+butterfly	none	no regulariser	30	0.104946	0.8551	0.8351
+butterfly	none	no regulariser	31	0.011109	0.8513	0.9319
+skull	anna	ANNA strength 0.3, top-k 128->5 over depth	16	0.001981	0.9363	0.8892
+skull	anna	ANNA strength 0.3, top-k 128->5 over depth	17	0.002625	0.9334	0.9685
+skull	anna	ANNA strength 0.3, top-k 128->5 over depth	18	0.001727	0.8750	0.8023
+skull	anna	ANNA strength 0.3, top-k 128->5 over depth	19	0.001614	0.9535	0.9884
+skull	anna	ANNA strength 0.3, top-k 128->5 over depth	20	0.001243	0.9518	0.9937
+skull	anna	ANNA strength 0.3, top-k 128->5 over depth	21	0.002111	0.9244	0.7982
+skull	anna	ANNA strength 0.3, top-k 128->5 over depth	22	0.002728	0.8413	0.8151
+skull	anna	ANNA strength 0.3, top-k 128->5 over depth	23	0.002826	0.9637	0.9707
+skull	anna	ANNA strength 0.3, top-k 128->5 over depth	24	0.003425	0.9552	0.9943
+skull	anna	ANNA strength 0.3, top-k 128->5 over depth	25	0.001457	0.9302	0.8117
+skull	anna	ANNA strength 0.3, top-k 128->5 over depth	26	0.002167	0.7914	0.5931
+skull	anna	ANNA strength 0.3, top-k 128->5 over depth	27	0.001859	0.9771	0.9848
+skull	anna	ANNA strength 0.3, top-k 128->5 over depth	28	0.002513	0.9666	0.9871
+skull	anna	ANNA strength 0.3, top-k 128->5 over depth	29	0.003258	0.9477	0.8824
+skull	anna	ANNA strength 0.3, top-k 128->5 over depth	30	0.002542	0.9082	0.6502
+skull	anna	ANNA strength 0.3, top-k 128->5 over depth	31	0.001491	0.9567	0.9911
+skull	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	16	0.003414	0.8512	0.8786
+skull	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	17	0.005415	0.6118	0.6181
+skull	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	18	0.003567	0.6805	0.4199
+skull	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	19	0.006057	0.8553	0.7986
+skull	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	20	0.002928	0.9182	0.9084
+skull	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	21	0.005010	0.4844	0.5309
+skull	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	22	0.015339	0.8259	0.6343
+skull	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	23	0.003145	0.9368	0.9756
+skull	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	24	0.004051	0.7694	0.6235
+skull	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	25	0.004779	0.9143	0.9795
+skull	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	26	0.002179	0.8877	0.8610
+skull	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	27	0.002020	0.8816	0.9257
+skull	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	28	0.004419	0.7954	0.8028
+skull	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	29	0.005988	0.9548	0.9876
+skull	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	30	0.002160	0.8828	0.8653
+skull	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	31	0.001991	0.8870	0.8302
+skull	none	no regulariser	16	0.000607	0.7356	0.5863
+skull	none	no regulariser	17	0.000653	0.7607	0.7124
+skull	none	no regulariser	18	0.001075	0.6857	0.7480
+skull	none	no regulariser	19	0.000724	0.7476	0.5712
+skull	none	no regulariser	20	0.000425	0.7203	0.6797
+skull	none	no regulariser	21	0.001090	0.6956	0.6799
+skull	none	no regulariser	22	0.000640	0.7463	0.7140
+skull	none	no regulariser	23	0.001112	0.7531	0.6516
+skull	none	no regulariser	24	0.000521	0.7341	0.6517
+skull	none	no regulariser	25	0.001050	0.6539	0.6779
+skull	none	no regulariser	26	0.000907	0.4793	0.5232
+skull	none	no regulariser	27	0.000758	0.6951	0.6786
+skull	none	no regulariser	28	0.002552	0.7496	0.7346
+skull	none	no regulariser	29	0.002831	0.6789	0.6800
+skull	none	no regulariser	30	0.001523	0.4977	0.5157
+skull	none	no regulariser	31	0.000891	0.7540	0.7410
+cat	anna	ANNA strength 0.3, top-k 128->5 over depth	16	0.016323	0.3921	0.4178
+cat	anna	ANNA strength 0.3, top-k 128->5 over depth	17	0.019828	0.9096	0.9915
+cat	anna	ANNA strength 0.3, top-k 128->5 over depth	18	0.014632	0.4614	0.4425
+cat	anna	ANNA strength 0.3, top-k 128->5 over depth	19	0.015688	0.4807	0.4621
+cat	anna	ANNA strength 0.3, top-k 128->5 over depth	20	0.016871	0.8772	0.7268
+cat	anna	ANNA strength 0.3, top-k 128->5 over depth	21	0.017560	0.8851	0.9576
+cat	anna	ANNA strength 0.3, top-k 128->5 over depth	22	0.017325	0.6382	0.6104
+cat	anna	ANNA strength 0.3, top-k 128->5 over depth	23	0.012503	0.9608	0.9758
+cat	anna	ANNA strength 0.3, top-k 128->5 over depth	24	0.014309	0.5905	0.5159
+cat	anna	ANNA strength 0.3, top-k 128->5 over depth	25	0.013634	0.5836	0.7390
+cat	anna	ANNA strength 0.3, top-k 128->5 over depth	26	0.013336	0.7255	0.7426
+cat	anna	ANNA strength 0.3, top-k 128->5 over depth	27	0.013486	0.7067	0.5876
+cat	anna	ANNA strength 0.3, top-k 128->5 over depth	28	0.021756	0.4121	0.5999
+cat	anna	ANNA strength 0.3, top-k 128->5 over depth	29	0.023938	0.6426	0.7412
+cat	anna	ANNA strength 0.3, top-k 128->5 over depth	30	0.013336	0.6726	0.6694
+cat	anna	ANNA strength 0.3, top-k 128->5 over depth	31	0.013330	0.6007	0.5402
+cat	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	16	0.013902	0.5597	0.7335
+cat	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	17	0.019924	0.6731	0.6399
+cat	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	18	0.016233	0.6888	0.7772
+cat	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	19	0.013153	0.8122	0.7230
+cat	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	20	0.012475	0.5120	0.5888
+cat	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	21	0.015297	0.4969	0.4541
+cat	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	22	0.017341	0.5657	0.4089
+cat	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	23	0.016157	0.6957	0.7846
+cat	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	24	0.014173	0.6220	0.6537
+cat	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	25	0.016069	0.7056	0.5736
+cat	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	26	0.012759	0.6697	0.7871
+cat	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	27	0.015873	0.7175	0.8391
+cat	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	28	0.017769	0.7839	0.7552
+cat	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	29	0.013090	0.6541	0.6601
+cat	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	30	0.014692	0.6276	0.5292
+cat	ufo	paper's UFO (recipe A): AE bottleneck 4, lambda 0.3, selectivity 1->0.1 over 20k	31	0.015659	0.4172	0.5235
+cat	none	no regulariser	16	0.006453	0.2781	0.4547
+cat	none	no regulariser	17	0.010753	0.3802	0.4750
+cat	none	no regulariser	18	0.006943	0.3054	0.5086
+cat	none	no regulariser	19	0.007289	0.3312	0.5536
+cat	none	no regulariser	20	0.006304	0.2793	0.5281
+cat	none	no regulariser	21	0.007831	0.3578	0.5936
+cat	none	no regulariser	22	0.006598	0.3361	0.4769
+cat	none	no regulariser	23	0.421436	0.6700	0.6982
+cat	none	no regulariser	24	0.006955	0.3153	0.4852
+cat	none	no regulariser	25	0.006904	0.3981	0.5508
+cat	none	no regulariser	26	0.006708	0.3239	0.5064
+cat	none	no regulariser	27	0.006976	0.4484	0.6008
+cat	none	no regulariser	28	0.006730	0.2815	0.4995
+cat	none	no regulariser	29	0.007338	0.3539	0.5782
+cat	none	no regulariser	30	0.224334	0.8127	0.7402
+cat	none	no regulariser	31	0.007382	0.3254	0.5380

@@ -1,0 +1,23 @@
+[
+  {
+    "tag": "anna_s23_1_organise",
+    "seed": 23,
+    "image_mse": 0.012503424659371376,
+    "symmetry": 0.9608007669448853,
+    "early_symmetry": 0.975838840007782
+  },
+  {
+    "tag": "anna_s23_2_polish",
+    "seed": 23,
+    "image_mse": 0.008118903264403343,
+    "symmetry": 0.9540867209434509,
+    "early_symmetry": 0.9767945408821106
+  },
+  {
+    "tag": "anna_s23_3_polish",
+    "seed": 23,
+    "image_mse": 0.006766497157514095,
+    "symmetry": 0.9345951080322266,
+    "early_symmetry": 0.9688642024993896
+  }
+]

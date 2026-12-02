@@ -1,0 +1,57 @@
+weight_decay	arm	modality	seed	grok_step	stop_step
+0.03	ANNA (strength 1)	attention (top-k 384->5)	1	13000	13000
+0.03	ANNA (strength 1)	mlp (top-k 511->32)	1	38000	38000
+0.03	paper's UFO	attention	1	12000	12000
+0.03	paper's UFO	mlp	1	30000	30000
+0.03	weight decay only		1	99000	99000
+0.03	ANNA (strength 1)	attention (top-k 384->5)	2	16000	16000
+0.03	ANNA (strength 1)	mlp (top-k 511->32)	2	37000	37000
+0.03	paper's UFO	attention	2	12000	12000
+0.03	paper's UFO	mlp	2	27000	27000
+0.03	weight decay only		2	98000	98000
+0.03	ANNA (strength 1)	attention (top-k 384->5)	3	14000	14000
+0.03	ANNA (strength 1)	mlp (top-k 511->32)	3	53000	53000
+0.03	paper's UFO	attention	3	20000	20000
+0.03	paper's UFO	mlp	3	58000	58000
+0.03	weight decay only		3	121000	121000
+0.03	ANNA (strength 1)	attention (top-k 384->5)	4	15000	15000
+0.03	ANNA (strength 1)	mlp (top-k 511->32)	4	31000	31000
+0.03	paper's UFO	attention	4	10000	10000
+0.03	paper's UFO	mlp	4	34000	34000
+0.03	weight decay only		4	98000	98000
+0.03	ANNA (strength 1)	attention (top-k 384->5)	5	28000	28000
+0.03	ANNA (strength 1)	mlp (top-k 511->32)	5	33000	33000
+0.03	paper's UFO	attention	5	13000	13000
+0.03	paper's UFO	mlp	5	26000	26000
+0.03	weight decay only		5	97000	97000
+0.03	ANNA (strength 1)	attention (top-k 384->5)	6	19000	19000
+0.03	ANNA (strength 1)	mlp (top-k 511->32)	6	68000	68000
+0.03	paper's UFO	attention	6	33000	33000
+0.03	paper's UFO	mlp	6	69000	69000
+0.03	weight decay only		6	104000	104000
+0.03	ANNA (strength 1)	attention (top-k 384->5)	7	13000	13000
+0.03	ANNA (strength 1)	mlp (top-k 511->32)	7	29000	29000
+0.03	paper's UFO	attention	7	13000	13000
+0.03	paper's UFO	mlp	7	21000	21000
+0.03	weight decay only		7	98000	98000
+0.03	ANNA (strength 1)	attention (top-k 384->5)	8	14000	14000
+0.03	ANNA (strength 1)	mlp (top-k 511->32)	8	43000	43000
+0.03	paper's UFO	attention	8	23000	23000
+0.03	paper's UFO	mlp	8	56000	56000
+0.03	weight decay only		8	133000	133000
+0.0	ANNA (strength 1)	attention (top-k 384->5)	1	17000	17000
+0.0	paper's UFO	attention	1	36000	36000
+0.0	ANNA (strength 1)	attention (top-k 384->5)	2	24000	24000
+0.0	paper's UFO	attention	2	28000	28000
+0.0	ANNA (strength 1)	attention (top-k 384->5)	3	20000	20000
+0.0	paper's UFO	attention	3	38000	38000
+0.0	ANNA (strength 1)	attention (top-k 384->5)	4	24000	24000
+0.0	paper's UFO	attention	4	16000	16000
+0.0	ANNA (strength 1)	attention (top-k 384->5)	5	32000	32000
+0.0	paper's UFO	attention	5	19000	19000
+0.0	ANNA (strength 1)	attention (top-k 384->5)	6	35000	35000
+0.0	paper's UFO	attention	6	172000	172000
+0.0	ANNA (strength 1)	attention (top-k 384->5)	7	22000	22000
+0.0	paper's UFO	attention	7	16000	16000
+0.0	ANNA (strength 1)	attention (top-k 384->5)	8	19000	19000
+0.0	paper's UFO	attention	8	76000	76000

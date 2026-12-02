@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-sans, system-ui, -apple-system, sans-serif); color: var(--foreground); font-size: 13px; line-height: 1.4; }
+  .section { margin-bottom: 18px; }
+  .section:last-child { margin-bottom: 0; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius, 8px); padding: 16px; }
+  .title { font-size: 14px; font-weight: 600; margin-bottom: 4px; color: var(--foreground); }
+  .subtitle { font-size: 11.5px; color: var(--muted-foreground); margin-bottom: 12px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 11.5px; color: var(--muted-foreground); margin-bottom: 10px; }
+  .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+  .swatch { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+  .swatch-hatched { width: 10px; height: 10px; border-radius: 2px; display: inline-block; border: 1.5px dashed var(--muted-foreground); background: transparent; }
+  svg { display: block; width: 100%; overflow: visible; }
+  .grid-line { stroke: var(--border); stroke-width: 1; stroke-dasharray: 2,3; }
+  .axis-text { fill: var(--muted-foreground); font-size: 11px; font-family: var(--font-mono, monospace); }
+  .label-text { fill: var(--foreground); font-size: 11.5px; font-weight: 500; }
+  .val-text { fill: var(--foreground); font-size: 10.5px; font-family: var(--font-mono, monospace); font-weight: 600; }
+  .ref-marker { stroke: var(--foreground); stroke-width: 2; }
+  .pill { font-size: 10.5px; font-family: var(--font-mono, monospace); fill: var(--muted-foreground); }
+</style>
+</head>
+<body>
+  <div class="section card">
+    <div class="title">Result 1 — Three-Image CPPN Symmetry (16 seeds × 3 images, 50k steps)</div>
+    <div class="subtitle">Bars show reproduced mean symmetry on Colab; horizontal tick marks show upstream reference means. ANNA significantly beats UFO on Skull (symmetry p = 0.0017, MSE p = 0.00021).</div>
+    <div class="legend">
+      <span class="legend-item"><span class="swatch" style="background: var(--chart-1);"></span>ANNA (repro)</span>
+      <span class="legend-item"><span class="swatch" style="background: var(--chart-2);"></span>UFO (repro)</span>
+      <span class="legend-item"><span class="swatch" style="background: var(--chart-3);"></span>No regulariser (repro)</span>
+      <span class="legend-item"><span class="swatch-hatched"></span>Upstream reference mean</span>
+    </div>
+    <svg id="chart-images" height="235" viewBox="0 0 680 235"></svg>
+  </div>
+
+  <div class="section card">
+    <div class="title">Result 3 — Grokking Speed (x / y mod 97, 8 seeds per arm = 56 runs)</div>
+    <div class="subtitle">Median steps to 99% validation accuracy (lower is faster). Whiskers show reproduced min–max range; diamond markers show upstream reference medians.</div>
+    <div class="legend">
+      <span class="legend-item"><span class="swatch" style="background: var(--chart-1);"></span>ANNA (repro median)</span>
+      <span class="legend-item"><span class="swatch" style="background: var(--chart-2);"></span>UFO (repro median)</span>
+      <span class="legend-item"><span class="swatch" style="background: var(--chart-3);"></span>Weight decay only (repro median)</span>
+      <span class="legend-item"><span class="swatch" style="background: var(--foreground); transform: rotate(45deg); width:8px; height:8px;"></span>Upstream ref median</span>
+    </div>
+    <svg id="chart-grok" height="270" viewBox="0 0 680 270"></svg>
+  </div>
+
+<script>
+(function() {
+  const ns = "http://www.w3.org/2000/svg";
+  const el = (tag, attrs, parent) => {
+    const n = document.createElementNS(ns, tag);
+    for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+    if (parent) parent.appendChild(n);
+    return n;
+  };
+
+  // Chart 1: Result 1 Images Symmetry
+  const svg1 = document.getElementById("chart-images");
+  const data1 = [
+    { img: "Butterfly", p: "p=0.74 (9/16)", vals: [0.9281, 0.8761, 0.6734], refs: [0.9209, 0.9134, 0.8281] },
+    { img: "Skull",     p: "p=0.0017 (14/16)", vals: [0.9258, 0.8211, 0.6930], refs: [0.9374, 0.7845, 0.6743] },
+    { img: "Cat",       p: "p=0.67 (8/16)", vals: [0.6587, 0.6376, 0.3873], refs: [0.6654, 0.6155, 0.3525] },
+  ];
+  const colors = ["var(--chart-1)", "var(--chart-2)", "var(--chart-3)"];
+  const m1 = { top: 18, right: 20, bottom: 42, left: 44 };
+  const w1 = 680 - m1.left - m1.right;
+  const h1 = 235 - m1.top - m1.bottom;
+  const g1 = el("g", { transform: `translate(${m1.left},${m1.top})` }, svg1);
+
+  for (let t = 0; t <= 5; t++) {
+    const v = t * 0.2;
+    const y = h1 * (1 - v);
+    el("line", { x1: 0, x2: w1, y1: y, y2: y, class: "grid-line" }, g1);
+    const txt = el("text", { x: -8, y: y + 4, "text-anchor": "end", class: "axis-text" }, g1);
+    txt.textContent = v.toFixed(1);
+  }
+
+  const groupW = w1 / data1.length;
+  const barW = 42, gap = 10;
+  data1.forEach((d, gi) => {
+    const gx = gi * groupW + (groupW - (3 * barW + 2 * gap)) / 2;
+    d.vals.forEach((val, bi) => {
+      const bx = gx + bi * (barW + gap);
+      const bh = val * h1;
+      const by = h1 - bh;
+      el("rect", { x: bx, y: by, width: barW, height: bh, rx: 3, fill: colors[bi], opacity: "0.9" }, g1);
+      // Reference dashed tick
+      const ry = h1 * (1 - d.refs[bi]);
+      el("line", { x1: bx - 3, x2: bx + barW + 3, y1: ry, y2: ry, stroke: "var(--foreground)", "stroke-width": 2, "stroke-dasharray": "4,2" }, g1);
+      // Value label (always clear of both bar top and reference marker)
+      const labelY = Math.min(by, ry) - 6;
+      const vt = el("text", { x: bx + barW / 2, y: labelY, "text-anchor": "middle", class: "val-text" }, g1);
+      vt.textContent = val.toFixed(2);
+    });
+    const cx = gi * groupW + groupW / 2;
+    const lt = el("text", { x: cx, y: h1 + 18, "text-anchor": "middle", class: "label-text" }, g1);
+    lt.textContent = d.img;
+    const pt = el("text", { x: cx, y: h1 + 33, "text-anchor": "middle", class: "pill" }, g1);
+    pt.textContent = `ANNA vs UFO: ${d.p}`;
+  });
+
+  // Chart 2: Result 3 Grokking Steps
+  const svg2 = document.getElementById("chart-grok");
+  const data2 = [
+    { label: "UFO attn (wd=0.03)",      med: 13000, min: 10000, max: 33000, ref: 15500, c: "var(--chart-2)" },
+    { label: "ANNA attn (wd=0.03)",     med: 14500, min: 13000, max: 28000, ref: 16000, c: "var(--chart-1)" },
+    { label: "ANNA attn (wd=0)",        med: 23000, min: 17000, max: 35000, ref: 26500, c: "var(--chart-1)" },
+    { label: "UFO attn (wd=0)",         med: 32000, min: 16000, max: 172000, ref: 30000, c: "var(--chart-2)" },
+    { label: "UFO MLP (wd=0.03)",       med: 32000, min: 21000, max: 69000, ref: 30000, c: "var(--chart-2)" },
+    { label: "ANNA MLP (wd=0.03)",      med: 37500, min: 29000, max: 68000, ref: 37500, c: "var(--chart-1)" },
+    { label: "Weight decay only",       med: 98500, min: 97000, max: 133000, ref: 104500, c: "var(--chart-3)" },
+  ];
+  const m2 = { top: 8, right: 64, bottom: 28, left: 148 };
+  const w2 = 680 - m2.left - m2.right;
+  const h2 = 270 - m2.top - m2.bottom;
+  const maxX = 180000;
+  const g2 = el("g", { transform: `translate(${m2.left},${m2.top})` }, svg2);
+
+  for (let k = 0; k <= 180; k += 30) {
+    const x = (k * 1000 / maxX) * w2;
+    el("line", { x1: x, x2: x, y1: 0, y2: h2, class: "grid-line" }, g2);
+    const t = el("text", { x: x, y: h2 + 16, "text-anchor": "middle", class: "axis-text" }, g2);
+    t.textContent = k === 0 ? "0" : `${k}k`;
+  }
+
+  const rowH = h2 / data2.length;
+  const bh2 = 18;
+  data2.forEach((d, i) => {
+    const cy = i * rowH + rowH / 2;
+    const y = cy - bh2 / 2;
+    const bw = (d.med / maxX) * w2;
+    // Bar
+    el("rect", { x: 0, y: y, width: bw, height: bh2, rx: 3, fill: d.c, opacity: "0.88" }, g2);
+    // Min-max whisker
+    const xMin = (d.min / maxX) * w2;
+    const xMax = (d.max / maxX) * w2;
+    el("line", { x1: xMin, x2: xMax, y1: cy, y2: cy, stroke: "var(--muted-foreground)", "stroke-width": 1.5 }, g2);
+    el("line", { x1: xMin, x2: xMin, y1: cy - 4, y2: cy + 4, stroke: "var(--muted-foreground)", "stroke-width": 1.5 }, g2);
+    el("line", { x1: xMax, x2: xMax, y1: cy - 4, y2: cy + 4, stroke: "var(--muted-foreground)", "stroke-width": 1.5 }, g2);
+    // Reference diamond
+    const xr = (d.ref / maxX) * w2;
+    el("polygon", {
+      points: `${xr},${cy-5} ${xr+5},${cy} ${xr},${cy+5} ${xr-5},${cy}`,
+      fill: "var(--foreground)", stroke: "var(--card)", "stroke-width": 1
+    }, g2);
+    // Row label
+    const lt = el("text", { x: -8, y: cy + 4, "text-anchor": "end", class: "label-text" }, g2);
+    lt.textContent = d.label;
+    // Value text
+    const vt = el("text", { x: Math.max(xMax, xr) + 6, y: cy + 4, "text-anchor": "start", class: "val-text" }, g2);
+    vt.textContent = `${(d.med/1000).toFixed(1)}k`;
+  });
+})();
+</script>
+</body>
+</html>

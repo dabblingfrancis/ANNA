@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-sans, system-ui, -apple-system, sans-serif); color: var(--foreground); font-size: 12.5px; line-height: 1.35; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius, 8px); padding: 14px; margin-bottom: 14px; }
+  .card:last-child { margin-bottom: 0; }
+  .title { font-size: 13.5px; font-weight: 600; margin-bottom: 4px; }
+  .sub { font-size: 11px; color: var(--muted-foreground); margin-bottom: 10px; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .tile { text-align: center; }
+  .tile img { width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--border); display: block; }
+  .cap { font-weight: 600; font-size: 11.5px; margin-top: 6px; }
+  .meta { font-family: var(--font-mono, monospace); font-size: 10.5px; color: var(--muted-foreground); margin-top: 2px; }
+  .badge { display: inline-block; padding: 1px 6px; border-radius: 4px; font-family: var(--font-mono, monospace); font-size: 10px; font-weight: 600; }
+  .b-anna { background: var(--accent-surface, rgba(59,130,246,0.16)); color: var(--chart-1); }
+  .b-ufo { background: rgba(16,185,129,0.14); color: var(--chart-2); }
+  .b-none { background: rgba(148,163,184,0.16); color: var(--muted-foreground); }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="title">Painted Cat Comparison (256 × 256, 150k total steps)</div>
+    <div class="sub">All three networks paint the cat accurately (MSE 0.0052–0.0068), but only ANNA and UFO organize internal representations symmetrically.</div>
+    <div class="grid4">
+      <div class="tile">
+        <img src="/home/francis/Documents/git/ANNA/data/cat.png" alt="Target cat">
+        <div class="cap">Target Image</div>
+        <div class="meta">ground truth</div>
+      </div>
+      <div class="tile">
+        <img src="/home/francis/Documents/git/ANNA/repro_results/images_visuals/anna_s23_3_polish_painting.png" alt="ANNA cat">
+        <div class="cap">ANNA Cat (s23)</div>
+        <div class="meta"><span class="badge b-anna">sym 0.935</span> · mse 0.0068</div>
+      </div>
+      <div class="tile">
+        <img src="/home/francis/Documents/git/ANNA/repro_results/cat_visuals/ufo_3_polish_painting.png" alt="UFO cat">
+        <div class="cap">UFO Cat (s4)</div>
+        <div class="meta"><span class="badge b-ufo">sym 0.861</span> · mse 0.0061</div>
+      </div>
+      <div class="tile">
+        <img src="/home/francis/Documents/git/ANNA/repro_results/cat_visuals/none_s5_2_continue_painting.png" alt="Unregularised cat">
+        <div class="cap">No Regulariser (s5)</div>
+        <div class="meta"><span class="badge b-none">sym 0.287</span> · mse 0.0052</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="title">Hidden-Unit Activation Maps (Inputs Row + 16 Layers × 23 Nodes)</div>
+    <div class="sub">Each tile is one hidden unit's spatial activation over the 256×256 canvas (blue = negative, red = positive). ANNA achieves 0.969 early-layer symmetry (0.935 overall) vs UFO 0.941 (0.861 overall) vs unregularised 0.476 (0.287 overall).</div>
+    <div class="grid3">
+      <div class="tile">
+        <img src="/home/francis/Documents/git/ANNA/repro_results/images_visuals/anna_s23_3_polish_node_maps.png" alt="ANNA node maps">
+        <div class="cap">ANNA (s23)</div>
+        <div class="meta">sym 0.935 · early 0.969</div>
+      </div>
+      <div class="tile">
+        <img src="/home/francis/Documents/git/ANNA/repro_results/cat_visuals/ufo_3_polish_node_maps.png" alt="UFO node maps">
+        <div class="cap">UFO (s4)</div>
+        <div class="meta">sym 0.861 · early 0.941</div>
+      </div>
+      <div class="tile">
+        <img src="/home/francis/Documents/git/ANNA/repro_results/cat_visuals/none_s5_2_continue_node_maps.png" alt="Unregularised node maps">
+        <div class="cap">No Regulariser (s5)</div>
+        <div class="meta">sym 0.287 · early 0.476</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

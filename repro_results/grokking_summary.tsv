@@ -1,0 +1,8 @@
+weight_decay	arm	modality	seeds	grokked	median_steps	min	max
+0.0	ANNA (strength 1)	attention (top-k 384->5)	8	8	23000	17000	35000
+0.0	paper's UFO	attention	8	8	32000	16000	172000
+0.03	ANNA (strength 1)	attention (top-k 384->5)	8	8	14500	13000	28000
+0.03	ANNA (strength 1)	mlp (top-k 511->32)	8	8	37500	29000	68000
+0.03	paper's UFO	attention	8	8	13000	10000	33000
+0.03	paper's UFO	mlp	8	8	32000	21000	69000
+0.03	weight decay only		8	8	98500	97000	133000

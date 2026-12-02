@@ -1,0 +1,7 @@
+cat	stage	seed	strength	lr	steps	image_mse	symmetry	early_symmetry
+anna	1_organise	5	0.3	0.003	50000	0.013810	0.7483	0.6882
+anna	2_polish	5	0.05	0.003	50000	0.008000	0.7548	0.6060
+anna	3_polish	5	0.02	0.003	50000	0.419835	0.5244	0.4918
+ufo	1_organise	4	0.1	0.003	50000	0.011320	0.8476	0.9645
+ufo	2_polish	4	0.05	0.003	50000	0.007525	0.8615	0.9456
+ufo	3_polish	4	0.02	0.003	50000	0.006067	0.8611	0.9405

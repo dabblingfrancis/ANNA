@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-sans, system-ui, -apple-system, sans-serif); color: var(--foreground); font-size: 13px; line-height: 1.4; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius, 8px); padding: 16px; }
+  .title { font-size: 14px; font-weight: 600; margin-bottom: 4px; color: var(--foreground); }
+  .subtitle { font-size: 11.5px; color: var(--muted-foreground); margin-bottom: 12px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 11.5px; color: var(--muted-foreground); margin-bottom: 10px; }
+  .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+  .swatch { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+  svg { display: block; width: 100%; overflow: visible; }
+  .grid-line { stroke: var(--border); stroke-width: 1; stroke-dasharray: 2,3; }
+  .axis-text { fill: var(--muted-foreground); font-size: 11px; font-family: var(--font-mono, monospace); }
+  .label-text { fill: var(--foreground); font-size: 11.5px; font-weight: 500; }
+  .label-bold { fill: var(--foreground); font-size: 11.5px; font-weight: 700; }
+  .val-text { fill: var(--foreground); font-size: 10.5px; font-family: var(--font-mono, monospace); font-weight: 600; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="title">Grokking Speed — Joint ANNA vs. Per-Layer ANNA, UFO &amp; WD+Dropout (x / y mod 97, 8 seeds/arm)</div>
+    <div class="subtitle">Log-scale median steps to ≥99% validation accuracy (lower is faster); whiskers show min–max across seeds 1–8. Unlike the 16-layer CPPN, Joint ANNA on the 2-layer transformer matches or trails per-layer ANNA slightly.</div>
+    <div class="legend">
+      <span class="legend-item"><span class="swatch" style="background: var(--chart-5);"></span>Joint ANNA (new)</span>
+      <span class="legend-item"><span class="swatch" style="background: var(--chart-1);"></span>Per-layer ANNA</span>
+      <span class="legend-item"><span class="swatch" style="background: var(--chart-2);"></span>UFO</span>
+      <span class="legend-item"><span class="swatch" style="background: var(--chart-4);"></span>WD + Dropout baselines</span>
+      <span class="legend-item"><span class="swatch" style="background: var(--chart-3);"></span>Paper baseline (wd=0.03)</span>
+    </div>
+    <svg id="chart" height="420" viewBox="0 0 680 420"></svg>
+  </div>
+
+<script>
+(function() {
+  const ns = "http://www.w3.org/2000/svg";
+  const el = (tag, attrs, parent) => {
+    const n = document.createElementNS(ns, tag);
+    for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+    if (parent) parent.appendChild(n);
+    return n;
+  };
+
+  const rows = [
+    { label: "Baseline: wd=0.3, drop=0.1",        med: 3000,  min: 3000,  max: 4000,   c: "var(--chart-4)", bold: false },
+    { label: "Baseline: wd=0.03, drop=0.1",       med: 6000,  min: 4000,  max: 10000,  c: "var(--chart-4)", bold: false },
+    { label: "Baseline: wd=0.3, drop=0",          med: 12500, min: 9000,  max: 17000,  c: "var(--chart-4)", bold: false },
+    { label: "UFO attn (wd=0.03)",                med: 13000, min: 10000, max: 33000,  c: "var(--chart-2)", bold: false },
+    { label: "Per-layer ANNA attn (wd=0.03)",     med: 14500, min: 13000, max: 28000,  c: "var(--chart-1)", bold: false },
+    { label: "Joint ANNA attn (wd=0.03)",         med: 17500, min: 11000, max: 25000,  c: "var(--chart-5)", bold: true  },
+    { label: "Per-layer ANNA attn (wd=0)",        med: 23000, min: 17000, max: 35000,  c: "var(--chart-1)", bold: false },
+    { label: "Joint ANNA attn+MLP (wd=0.03)",     med: 26500, min: 16000, max: 86000,  c: "var(--chart-5)", bold: true  },
+    { label: "Joint ANNA attn (wd=0)",            med: 31000, min: 13000, max: 112000, c: "var(--chart-5)", bold: true  },
+    { label: "UFO attn (wd=0)",                   med: 32000, min: 16000, max: 172000, c: "var(--chart-2)", bold: false },
+    { label: "UFO MLP (wd=0.03)",                 med: 32000, min: 21000, max: 69000,  c: "var(--chart-2)", bold: false },
+    { label: "Joint ANNA MLP (wd=0.03)",          med: 37000, min: 29000, max: 59000,  c: "var(--chart-5)", bold: true  },
+    { label: "Per-layer ANNA MLP (wd=0.03)",      med: 37500, min: 29000, max: 68000,  c: "var(--chart-1)", bold: false },
+    { label: "Paper baseline (wd=0.03, drop=0)",  med: 98500, min: 97000, max: 133000, c: "var(--chart-3)", bold: false },
+  ];
+
+  const svg = document.getElementById("chart");
+  const m = { top: 8, right: 56, bottom: 28, left: 214 };
+  const w = 680 - m.left - m.right;
+  const h = 420 - m.top - m.bottom;
+  const g = el("g", { transform: `translate(${m.left},${m.top})` }, svg);
+
+  const minVal = 1000, maxVal = 200000;
+  const xPos = v => (Math.log10(v) - Math.log10(minVal)) / (Math.log10(maxVal) - Math.log10(minVal)) * w;
+
+  [1000, 2000, 5000, 10000, 20000, 50000, 100000, 200000].forEach(t => {
+    const x = xPos(t);
+    el("line", { x1: x, x2: x, y1: 0, y2: h, class: "grid-line" }, g);
+    const txt = el("text", { x: x, y: h + 16, "text-anchor": "middle", class: "axis-text" }, g);
+    txt.textContent = `${t / 1000}k`;
+  });
+
+  const rowH = h / rows.length;
+  const bh = 16;
+  rows.forEach((d, i) => {
+    const cy = i * rowH + rowH / 2;
+    const y = cy - bh / 2;
+    const bw = Math.max(4, xPos(d.med));
+    el("rect", { x: 0, y: y, width: bw, height: bh, rx: 3, fill: d.c, opacity: "0.9" }, g);
+    const xMin = xPos(d.min), xMax = xPos(d.max);
+    el("line", { x1: xMin, x2: xMax, y1: cy, y2: cy, stroke: "var(--foreground)", "stroke-width": 1.3, opacity: "0.7" }, g);
+    el("line", { x1: xMin, x2: xMin, y1: cy - 4, y2: cy + 4, stroke: "var(--foreground)", "stroke-width": 1.3, opacity: "0.7" }, g);
+    el("line", { x1: xMax, x2: xMax, y1: cy - 4, y2: cy + 4, stroke: "var(--foreground)", "stroke-width": 1.3, opacity: "0.7" }, g);
+
+    const lt = el("text", { x: -8, y: cy + 4, "text-anchor": "end", class: d.bold ? "label-bold" : "label-text" }, g);
+    lt.textContent = d.label;
+
+    const vt = el("text", { x: xMax + 6, y: cy + 4, "text-anchor": "start", class: "val-text" }, g);
+    vt.textContent = `${(d.med / 1000).toFixed(1)}k`;
+  });
+})();
+</script>
+</body>
+</html>

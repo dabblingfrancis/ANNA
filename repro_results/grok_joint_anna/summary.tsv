@@ -1,0 +1,5 @@
+arm	modality	weight_decay	k_schedule	seeds	grokked	median_steps	min	max
+joint_attn_wd0.03	attention	0.03	384->5	8	8	17500	11000	25000
+joint_mlp_wd0.03	mlp	0.03	511->32	8	8	37000	29000	59000
+joint_both_wd0.03	both	0.03	384->5	8	8	26500	16000	86000
+joint_attn_wd0	attention	0.0	384->5	8	8	31000	13000	112000

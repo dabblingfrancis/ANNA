@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-sans, system-ui, -apple-system, sans-serif); color: var(--foreground); font-size: 13px; line-height: 1.4; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius, 8px); padding: 16px; margin-bottom: 14px; }
+  .card:last-child { margin-bottom: 0; }
+  .title { font-size: 14px; font-weight: 600; margin-bottom: 4px; color: var(--foreground); }
+  .subtitle { font-size: 11.5px; color: var(--muted-foreground); margin-bottom: 12px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 11.5px; color: var(--muted-foreground); margin-bottom: 10px; }
+  .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+  .swatch { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+  svg { display: block; width: 100%; overflow: visible; }
+  .grid-line { stroke: var(--border); stroke-width: 1; stroke-dasharray: 2,3; }
+  .axis-text { fill: var(--muted-foreground); font-size: 11px; font-family: var(--font-mono, monospace); }
+  .label-text { fill: var(--foreground); font-size: 11.5px; font-weight: 500; }
+  .val-text { fill: var(--foreground); font-size: 10px; font-family: var(--font-mono, monospace); font-weight: 600; }
+  .pill { font-size: 10px; font-family: var(--font-mono, monospace); fill: var(--muted-foreground); }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .tile { text-align: center; }
+  .tile img { width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--border); display: block; }
+  .cap { font-weight: 600; font-size: 11.5px; margin-top: 6px; }
+  .meta { font-family: var(--font-mono, monospace); font-size: 10.5px; color: var(--muted-foreground); margin-top: 2px; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="title">4-Way CPPN Comparison — Mean Symmetry (Higher is Better, 16 seeds × 3 images)</div>
+    <div class="subtitle">WD+Dropout (wd=0.01, drop=0.10) beats no regulariser on 44/48 seeds and matches UFO on Skull, but ANNA still beats WD+Dropout on 38/48 seeds overall.</div>
+    <div class="legend">
+      <span class="legend-item"><span class="swatch" style="background: var(--chart-1);"></span>ANNA</span>
+      <span class="legend-item"><span class="swatch" style="background: var(--chart-2);"></span>UFO</span>
+      <span class="legend-item"><span class="swatch" style="background: var(--chart-4);"></span>WD + Dropout (0.01 / 0.10)</span>
+      <span class="legend-item"><span class="swatch" style="background: var(--chart-3);"></span>No regulariser</span>
+    </div>
+    <svg id="chart-sym" height="225" viewBox="0 0 680 225"></svg>
+  </div>
+
+  <div class="card">
+    <div class="title">4-Way CPPN Comparison — Median Image MSE (Lower is Better, Log Scale)</div>
+    <div class="subtitle">WD+Dropout pays a steep fidelity penalty (5× higher MSE on Butterfly, 9.4× higher on Skull), whereas ANNA achieves higher symmetry at sharp fidelity (ANNA beats WD+Dropout on 42/48 seeds).</div>
+    <svg id="chart-mse" height="215" viewBox="0 0 680 215"></svg>
+  </div>
+
+  <div class="card">
+    <div class="title">Best-Seed WD+Dropout Visuals (50k steps, wd=0.01, drop=0.10)</div>
+    <div class="subtitle">Notice the smooth/blurry paintings caused by 10% dropout across 16 narrow layers, alongside moderately symmetric internal maps.</div>
+    <div class="grid3">
+      <div class="tile">
+        <img src="/home/francis/Documents/git/ANNA/repro_results/images_visuals/butterfly_wddrop_s26_painting.png" alt="Butterfly WD+Drop">
+        <div class="cap">Butterfly (s26)</div>
+        <div class="meta">sym 0.976 · mse 0.0165</div>
+      </div>
+      <div class="tile">
+        <img src="/home/francis/Documents/git/ANNA/repro_results/images_visuals/skull_wddrop_s24_painting.png" alt="Skull WD+Drop">
+        <div class="cap">Skull (s24)</div>
+        <div class="meta">sym 0.862 · mse 0.0214</div>
+      </div>
+      <div class="tile">
+        <img src="/home/francis/Documents/git/ANNA/repro_results/images_visuals/cat_wddrop_s18_painting.png" alt="Cat WD+Drop">
+        <div class="cap">Cat (s18)</div>
+        <div class="meta">sym 0.659 · mse 0.0173</div>
+      </div>
+    </div>
+  </div>
+
+<script>
+(function() {
+  const ns = "http://www.w3.org/2000/svg";
+  const el = (tag, attrs, parent) => {
+    const n = document.createElementNS(ns, tag);
+    for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+    if (parent) parent.appendChild(n);
+    return n;
+  };
+  const colors = ["var(--chart-1)", "var(--chart-2)", "var(--chart-4)", "var(--chart-3)"];
+
+  // Chart 1: Symmetry
+  const svg1 = document.getElementById("chart-sym");
+  const d1 = [
+    { img: "Butterfly", note: "ANNA>WD+Drop: 12/16", vals: [0.9281, 0.8761, 0.8522, 0.6734] },
+    { img: "Skull",     note: "ANNA>WD+Drop: 15/16", vals: [0.9258, 0.8211, 0.8264, 0.6930] },
+    { img: "Cat",       note: "ANNA>WD+Drop: 11/16", vals: [0.6587, 0.6376, 0.5960, 0.3873] },
+  ];
+  const m1 = { top: 18, right: 16, bottom: 42, left: 42 };
+  const w1 = 680 - m1.left - m1.right, h1 = 225 - m1.top - m1.bottom;
+  const g1 = el("g", { transform: `translate(${m1.left},${m1.top})` }, svg1);
+  for (let t = 0; t <= 5; t++) {
+    const v = t * 0.2, y = h1 * (1 - v);
+    el("line", { x1: 0, x2: w1, y1: y, y2: y, class: "grid-line" }, g1);
+    const tx = el("text", { x: -8, y: y + 4, "text-anchor": "end", class: "axis-text" }, g1);
+    tx.textContent = v.toFixed(1);
+  }
+  const gw1 = w1 / d1.length, bw1 = 36, gap1 = 7;
+  d1.forEach((d, gi) => {
+    const gx = gi * gw1 + (gw1 - (4 * bw1 + 3 * gap1)) / 2;
+    d.vals.forEach((v, bi) => {
+      const bx = gx + bi * (bw1 + gap1), bh = v * h1, by = h1 - bh;
+      el("rect", { x: bx, y: by, width: bw1, height: bh, rx: 3, fill: colors[bi], opacity: "0.9" }, g1);
+      const vt = el("text", { x: bx + bw1 / 2, y: by - 5, "text-anchor": "middle", class: "val-text" }, g1);
+      vt.textContent = v.toFixed(2);
+    });
+    const cx = gi * gw1 + gw1 / 2;
+    const lt = el("text", { x: cx, y: h1 + 17, "text-anchor": "middle", class: "label-text" }, g1);
+    lt.textContent = d.img;
+    const pt = el("text", { x: cx, y: h1 + 32, "text-anchor": "middle", class: "pill" }, g1);
+    pt.textContent = d.note;
+  });
+
+  // Chart 2: Median MSE (Log scale 0.0005 to 0.2)
+  const svg2 = document.getElementById("chart-mse");
+  const d2 = [
+    { img: "Butterfly", note: "ANNA<WD+Drop: 15/16", vals: [0.0030, 0.0063, 0.0149, 0.1049] },
+    { img: "Skull",     note: "ANNA<WD+Drop: 16/16", vals: [0.0021, 0.0038, 0.0197, 0.0009] },
+    { img: "Cat",       note: "ANNA<WD+Drop: 11/16", vals: [0.0152, 0.0155, 0.0172, 0.0070] },
+  ];
+  const m2 = { top: 18, right: 16, bottom: 42, left: 50 };
+  const w2 = 680 - m2.left - m2.right, h2 = 215 - m2.top - m2.bottom;
+  const g2 = el("g", { transform: `translate(${m2.left},${m2.top})` }, svg2);
+  const lo = Math.log10(0.0005), hi = Math.log10(0.2);
+  const yPos = v => h2 * (1 - (Math.log10(v) - lo) / (hi - lo));
+  [0.001, 0.003, 0.01, 0.03, 0.1].forEach(v => {
+    const y = yPos(v);
+    el("line", { x1: 0, x2: w2, y1: y, y2: y, class: "grid-line" }, g2);
+    const tx = el("text", { x: -8, y: y + 4, "text-anchor": "end", class: "axis-text" }, g2);
+    tx.textContent = v.toString();
+  });
+  const gw2 = w2 / d2.length, bw2 = 36, gap2 = 7;
+  d2.forEach((d, gi) => {
+    const gx = gi * gw2 + (gw2 - (4 * bw2 + 3 * gap2)) / 2;
+    d.vals.forEach((v, bi) => {
+      const bx = gx + bi * (bw2 + gap2), by = yPos(v), bh = Math.max(2, h2 - by);
+      el("rect", { x: bx, y: by, width: bw2, height: bh, rx: 3, fill: colors[bi], opacity: "0.9" }, g2);
+      const vt = el("text", { x: bx + bw2 / 2, y: by - 5, "text-anchor": "middle", class: "val-text" }, g2);
+      vt.textContent = v < 0.01 ? v.toFixed(4) : v.toFixed(3);
+    });
+    const cx = gi * gw2 + gw2 / 2;
+    const lt = el("text", { x: cx, y: h2 + 17, "text-anchor": "middle", class: "label-text" }, g2);
+    lt.textContent = d.img;
+    const pt = el("text", { x: cx, y: h2 + 32, "text-anchor": "middle", class: "pill" }, g2);
+    pt.textContent = d.note;
+  });
+})();
+</script>
+</body>
+</html>

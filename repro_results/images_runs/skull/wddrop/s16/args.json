@@ -1,0 +1,11 @@
+{
+ "target": "skull",
+ "seeds": "16,17,18,19,20,21,22,23",
+ "out": "runs/images/skull/wddrop",
+ "steps": 50000,
+ "lr": 0.003,
+ "npix": 4096,
+ "init": 0.5,
+ "wd": 0.01,
+ "dropout": 0.1
+}

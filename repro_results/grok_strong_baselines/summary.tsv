@@ -1,0 +1,7 @@
+arm	method	weight_decay	dropout	seeds	grokked	median_steps	min	max
+baseline_wd0.03_drop0.1	baseline	0.03	0.1	8	8	6000	4000	10000
+baseline_wd0.03_drop0.2	baseline	0.03	0.2	8	8	6500	4000	14000
+baseline_wd0.3_drop0	baseline	0.3	0.0	8	8	12500	9000	17000
+baseline_wd0.3_drop0.1	baseline	0.3	0.1	8	8	3000	3000	4000
+baseline_wd1_drop0.1	baseline	1.0	0.1	8	8	3000	2000	9000
+anna_wd0.3_drop0.1	anna	0.3	0.1	8	8	3000	2000	6000

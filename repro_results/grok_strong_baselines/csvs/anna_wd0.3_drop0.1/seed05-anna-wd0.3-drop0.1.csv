@@ -1,0 +1,3 @@
+seed,treatment,weight_decay,dropout,step,validation_accuracy,train_accuracy,task_loss,grok_step,event,stop_step
+5,anna,0.3,0.1,1000,1.1168384552001953,16.666667938232422,1.6176668405532837,,0,2000
+5,anna,0.3,0.1,2000,99.87113189697266,100.0,0.062279075384140015,2000,1,2000

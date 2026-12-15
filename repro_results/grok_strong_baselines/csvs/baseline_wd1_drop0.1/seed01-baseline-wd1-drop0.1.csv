@@ -1,0 +1,4 @@
+seed,treatment,weight_decay,dropout,step,validation_accuracy,train_accuracy,task_loss,grok_step,event,stop_step
+1,baseline,1.0,0.1,1000,5.927834987640381,31.25,1.3715925216674805,,0,3000
+1,baseline,1.0,0.1,2000,98.28179168701172,87.5,0.3272198736667633,,0,3000
+1,baseline,1.0,0.1,3000,100.0,97.91667175292969,0.08806715160608292,3000,1,3000

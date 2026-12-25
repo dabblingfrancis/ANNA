@@ -1,0 +1,64 @@
+{
+  "arm": "anna_mlp_unif_joint",
+  "val_ce": 1.9551450335979461,
+  "val_ppl": 7.064943603590276,
+  "ood_ce": 9.481855249404907,
+  "ood_ppl": 13119.503901597134,
+  "train_min": 22.38,
+  "history": [
+    {
+      "step": 500,
+      "train_ce": 2.8251,
+      "anna_loss": 1.5776,
+      "unif_loss": 0.0598,
+      "val_ce": 2.7745,
+      "val_ppl": 16.031,
+      "eff_rank_L9": 104.9
+    },
+    {
+      "step": 1000,
+      "train_ce": 2.4177,
+      "anna_loss": 1.5336,
+      "unif_loss": 0.0921,
+      "val_ce": 2.3833,
+      "val_ppl": 10.841,
+      "eff_rank_L9": 137.29
+    },
+    {
+      "step": 1500,
+      "train_ce": 2.0892,
+      "anna_loss": 1.5382,
+      "unif_loss": 0.0836,
+      "val_ce": 2.1923,
+      "val_ppl": 8.956,
+      "eff_rank_L9": 154.62
+    },
+    {
+      "step": 2000,
+      "train_ce": 1.9687,
+      "anna_loss": 1.5149,
+      "unif_loss": 0.093,
+      "val_ce": 2.0705,
+      "val_ppl": 7.929,
+      "eff_rank_L9": 163.77
+    },
+    {
+      "step": 2500,
+      "train_ce": 1.8618,
+      "anna_loss": 1.4863,
+      "unif_loss": 0.1119,
+      "val_ce": 1.9951,
+      "val_ppl": 7.353,
+      "eff_rank_L9": 164.8
+    },
+    {
+      "step": 3000,
+      "train_ce": 1.8466,
+      "anna_loss": 1.4614,
+      "unif_loss": 0.1199,
+      "val_ce": 1.9584,
+      "val_ppl": 7.088,
+      "eff_rank_L9": 166.61
+    }
+  ]
+}

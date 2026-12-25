@@ -1,0 +1,52 @@
+{
+  "arm": "anna_full_joint",
+  "val_ce": 1.9612947034835815,
+  "val_ppl": 7.108524541356435,
+  "ood_ce": 9.441266870498657,
+  "ood_ppl": 12597.66641336748,
+  "train_min": 18.81,
+  "history": [
+    {
+      "step": 500,
+      "train_ce": 2.828,
+      "anna_loss": 1.2314,
+      "val_ce": 2.781,
+      "val_ppl": 16.135
+    },
+    {
+      "step": 1000,
+      "train_ce": 2.4186,
+      "anna_loss": 1.2025,
+      "val_ce": 2.3891,
+      "val_ppl": 10.904
+    },
+    {
+      "step": 1500,
+      "train_ce": 2.0978,
+      "anna_loss": 0.4174,
+      "val_ce": 2.199,
+      "val_ppl": 9.016
+    },
+    {
+      "step": 2000,
+      "train_ce": 1.9738,
+      "anna_loss": 0.2056,
+      "val_ce": 2.0773,
+      "val_ppl": 7.983
+    },
+    {
+      "step": 2500,
+      "train_ce": 1.8598,
+      "anna_loss": 0.1905,
+      "val_ce": 1.9994,
+      "val_ppl": 7.385
+    },
+    {
+      "step": 3000,
+      "train_ce": 1.8524,
+      "anna_loss": 0.1803,
+      "val_ce": 1.9632,
+      "val_ppl": 7.122
+    }
+  ]
+}

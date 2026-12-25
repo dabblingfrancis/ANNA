@@ -1,0 +1,52 @@
+{
+  "arm": "wddrop",
+  "val_ce": 2.005298022031784,
+  "val_ppl": 7.428307366164098,
+  "ood_ce": 9.51055113474528,
+  "ood_ppl": 13501.433375392855,
+  "train_min": 18.0,
+  "history": [
+    {
+      "step": 500,
+      "train_ce": 2.9355,
+      "anna_loss": 0.0,
+      "val_ce": 2.8476,
+      "val_ppl": 17.246
+    },
+    {
+      "step": 1000,
+      "train_ce": 2.533,
+      "anna_loss": 0.0,
+      "val_ce": 2.4331,
+      "val_ppl": 11.394
+    },
+    {
+      "step": 1500,
+      "train_ce": 2.215,
+      "anna_loss": 0.0,
+      "val_ce": 2.2363,
+      "val_ppl": 9.358
+    },
+    {
+      "step": 2000,
+      "train_ce": 2.0817,
+      "anna_loss": 0.0,
+      "val_ce": 2.115,
+      "val_ppl": 8.29
+    },
+    {
+      "step": 2500,
+      "train_ce": 1.9854,
+      "anna_loss": 0.0,
+      "val_ce": 2.0433,
+      "val_ppl": 7.716
+    },
+    {
+      "step": 3000,
+      "train_ce": 1.9642,
+      "anna_loss": 0.0,
+      "val_ce": 2.0076,
+      "val_ppl": 7.446
+    }
+  ]
+}

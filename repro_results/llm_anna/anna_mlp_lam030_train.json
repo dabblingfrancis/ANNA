@@ -1,0 +1,66 @@
+{
+  "arm": "anna_mlp_lam030",
+  "dropout": 0.0,
+  "anna_lam": 0.3,
+  "val_ce": 2.025894092321396,
+  "val_ppl": 7.582887716336813,
+  "ood_ce": 9.464189704259237,
+  "ood_ppl": 12889.775823271599,
+  "train_min": 21.83,
+  "history": [
+    {
+      "step": 500,
+      "train_ce": 2.8514,
+      "anna_loss": 1.1624,
+      "unif_loss": 0.2106,
+      "val_ce": 2.804,
+      "val_ppl": 16.511,
+      "eff_rank_L9": 83.76
+    },
+    {
+      "step": 1000,
+      "train_ce": 2.4737,
+      "anna_loss": 0.7589,
+      "unif_loss": 0.4761,
+      "val_ce": 2.4477,
+      "val_ppl": 11.561,
+      "eff_rank_L9": 107.13
+    },
+    {
+      "step": 1500,
+      "train_ce": 2.1783,
+      "anna_loss": 0.6358,
+      "unif_loss": 0.5373,
+      "val_ce": 2.2594,
+      "val_ppl": 9.577,
+      "eff_rank_L9": 111.08
+    },
+    {
+      "step": 2000,
+      "train_ce": 2.0544,
+      "anna_loss": 0.5902,
+      "unif_loss": 0.5777,
+      "val_ce": 2.1423,
+      "val_ppl": 8.519,
+      "eff_rank_L9": 109.75
+    },
+    {
+      "step": 2500,
+      "train_ce": 1.9367,
+      "anna_loss": 0.5475,
+      "unif_loss": 0.6159,
+      "val_ce": 2.0657,
+      "val_ppl": 7.891,
+      "eff_rank_L9": 107.02
+    },
+    {
+      "step": 3000,
+      "train_ce": 1.9338,
+      "anna_loss": 0.5058,
+      "unif_loss": 0.6539,
+      "val_ce": 2.0281,
+      "val_ppl": 7.6,
+      "eff_rank_L9": 103.62
+    }
+  ]
+}

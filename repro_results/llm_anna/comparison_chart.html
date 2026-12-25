@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>TinyStories 12L GPT: 6-Arm Comparison (Original + Anti-Hack Uniformity ANNA)</title>
+<title>TinyStories 12L GPT: 9-Arm Pareto Frontier (ANNA λ-Sweep & Dropout Combo)</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
 <style>
   :root {
@@ -39,11 +39,9 @@
     padding: 10px 12px;
   }
   .kpi .lbl { font-size: 11px; color: var(--muted); margin-bottom: 2px; }
-  .kpi .val { font-size: 14px; font-weight: 700; }
+  .kpi .val { font-size: 13.5px; font-weight: 700; }
   .kpi .note { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
-  .dot {
-    display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px;
-  }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; }
   .grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -67,60 +65,45 @@
 <body>
   <div class="kpi-row">
     <div class="kpi">
-      <div class="lbl"><span class="dot" style="background:var(--c1)"></span>Baseline (AdamW)</div>
-      <div class="val">PPL 7.05 · L9 CE<sub>rec</sub> 98.4%</div>
-      <div class="note">EffRank 198 · Neuron AUC 0.795</div>
+      <div class="lbl"><span class="dot" style="background:var(--c6)"></span>MLP ANNA+Unif (λ=0.15)</div>
+      <div class="val">PPL 7.32 · Neuron 0.853 ★</div>
+      <div class="note">Beats WD+Drop on PPL, OOD (9.41) &amp; Neuron AUC</div>
     </div>
     <div class="kpi">
-      <div class="lbl"><span class="dot" style="background:var(--c2)"></span>WD + Dropout (0.1)</div>
-      <div class="val">PPL 7.43 · L9 CE<sub>rec</sub> 98.7% ★</div>
-      <div class="note">EffRank 176 · Neuron AUC 0.847 ★</div>
+      <div class="lbl"><span class="dot" style="background:var(--c5)"></span>MLP ANNA+Unif (λ=0.30)</div>
+      <div class="val">MLP Neuron 0.835 ★</div>
+      <div class="note">Single MLP neuron: 0.978 animal, 0.949 negation</div>
     </div>
     <div class="kpi">
-      <div class="lbl"><span class="dot" style="background:var(--c3)"></span>Naive ANNA (Per-Layer / Joint)</div>
-      <div class="val">PPL 7.11 · L9 CE<sub>rec</sub> 96.2–96.4%</div>
-      <div class="note">EffRank 1.00 (hack) · Neuron AUC 0.64–0.65</div>
-    </div>
-    <div class="kpi">
-      <div class="lbl"><span class="dot" style="background:var(--c5)"></span>Res ANNA + Uniformity (Joint)</div>
-      <div class="val">PPL 7.03 ★ · L9 CE<sub>rec</sub> 98.4%</div>
-      <div class="note">EffRank 147 (fixed) · Neuron AUC 0.813</div>
-    </div>
-    <div class="kpi">
-      <div class="lbl"><span class="dot" style="background:var(--c6)"></span>MLP ANNA + Uniformity (Joint)</div>
-      <div class="val">PPL 7.06 · L9 CE<sub>rec</sub> 98.4%</div>
-      <div class="note">EffRank 160 (fixed) · Neuron AUC 0.825 · MLP 0.757</div>
-    </div>
-    <div class="kpi">
-      <div class="lbl">Pareto Takeaway</div>
-      <div class="val">Uniformity Kills Rank-1 Hack</div>
-      <div class="note">Anti-hack ANNA beats baseline at 0 PPL cost</div>
+      <div class="lbl"><span class="dot" style="background:var(--c2)"></span>WD+Drop + MLP ANNA (0.05)</div>
+      <div class="val">L9 CE<sub>rec</sub> 98.70% ★ · AUC 0.853 ★</div>
+      <div class="note">Additive! #1 live SAE recovery &amp; SAE probe (0.980)</div>
     </div>
   </div>
 
   <div class="grid">
     <div class="panel">
-      <h3>1. Effective Rank Across Layers (L0–L11)</h3>
-      <p class="sub">Hypersphere Uniformity restores full 112–160D manifold (vs 1.00 collapse)</p>
-      <div class="chart-wrap"><canvas id="cRank"></canvas></div>
+      <h3>1. Pareto Frontier: Val PPL vs Single-Neuron AUROC (L9)</h3>
+      <p class="sub">Lower-right is better — MLP ANNA λ=0.15 strictly dominates WD+Drop</p>
+      <div class="chart-wrap"><canvas id="cParetoNeuron"></canvas></div>
     </div>
 
     <div class="panel">
-      <h3>2. Top-K SAE Live CE Loss Recovered % (L9)</h3>
-      <p class="sub">Goodfire live splicing metric across K=16, 32, 64 (higher = cleaner)</p>
-      <div class="chart-wrap"><canvas id="cSae"></canvas></div>
+      <h3>2. Pareto Frontier: Val PPL vs Live SAE CE Recovery (L9 K=32)</h3>
+      <p class="sub">Dropout excels at splice-robustness; WD+Drop + ANNA hits #1 (98.70%)</p>
+      <div class="chart-wrap"><canvas id="cParetoSae"></canvas></div>
     </div>
 
     <div class="panel">
-      <h3>3. Pareto Frontier: Val PPL vs Single-Neuron AUROC (L9)</h3>
-      <p class="sub">Lower-right is better (lower PPL, cleaner raw neurons)</p>
-      <div class="chart-wrap"><canvas id="cPareto"></canvas></div>
+      <h3>3. λ-Sweep on MLP ANNA+Unif: Neuron Cleanliness &amp; R²</h3>
+      <p class="sub">Scaling λ from 0 → 0.30 steadily boosts MLP neuron AUROC (+7.7 pts) &amp; SAE R²</p>
+      <div class="chart-wrap"><canvas id="cSweep"></canvas></div>
     </div>
 
     <div class="panel">
-      <h3>4. Goodfire L9 Probes & Single-Neuron Audit (6 Concepts)</h3>
-      <p class="sub">Direct neuron pole vs 100-shot raw & SAE ridge probes</p>
-      <div class="chart-wrap"><canvas id="cProbe"></canvas></div>
+      <h3>4. Per-Concept Single MLP Neuron AUROC (λ=0.05 vs 0.15 vs 0.30)</h3>
+      <p class="sub">Direct "Already Clean" audit: single raw MLP neurons hit 0.94–0.98 AUROC</p>
+      <div class="chart-wrap"><canvas id="cConcepts"></canvas></div>
     </div>
   </div>
 
@@ -143,83 +126,96 @@ Chart.defaults.animation = false;
 const commonOpts = {
   responsive: true,
   maintainAspectRatio: false,
-  plugins: { legend: { labels: { color: fg, boxWidth: 9, padding: 7, font: { size: 10 } } } },
+  plugins: { legend: { labels: { color: fg, boxWidth: 9, padding: 6, font: { size: 10 } } } },
   scales: {
     x: { grid: { color: gridCol }, ticks: { color: muted } },
     y: { grid: { color: gridCol }, ticks: { color: muted } }
   }
 };
 
-// 1. Effective Rank L0-L11
-new Chart(document.getElementById('cRank'), {
-  type: 'line',
-  data: {
-    labels: ['L0','L1','L2','L3','L4','L5','L6','L7','L8','L9','L10','L11'],
-    datasets: [
-      { label: 'Baseline', data: [146.3,162.8,167.4,185.3,196.7,201.1,205.8,208.2,204.1,198.5,180.8,141.9], borderColor: C1, backgroundColor: C1, tension: 0.25, borderWidth: 1.8, pointRadius: 2 },
-      { label: 'WD+Drop',  data: [154.3,166.2,169.9,173.8,181.7,178.8,183.2,182.3,182.4,176.5,162.5,140.3], borderColor: C2, backgroundColor: C2, tension: 0.25, borderWidth: 1.8, pointRadius: 2 },
-      { label: 'Naive Joint ANNA', data: [3.9,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0], borderColor: C4, backgroundColor: C4, borderDash: [4,3], tension: 0.1, borderWidth: 1.8, pointRadius: 2 },
-      { label: 'Res ANNA+Unif', data: [113.6,112.3,100.5,106.6,112.2,111.9,121.6,128.4,137.4,147.2,145.2,130.4], borderColor: C5, backgroundColor: C5, tension: 0.25, borderWidth: 2.2, pointRadius: 2.5 },
-      { label: 'MLP ANNA+Unif', data: [135.0,138.3,123.6,129.4,137.7,134.3,143.6,150.1,154.9,160.2,156.4,130.9], borderColor: C6, backgroundColor: C6, tension: 0.25, borderWidth: 2.2, pointRadius: 2.5 },
-    ]
-  },
-  options: { ...commonOpts, scales: { x: { grid: { color: gridCol }, ticks: { color: muted } }, y: { min: 0, max: 220, grid: { color: gridCol }, ticks: { color: muted } } } }
-});
-
-// 2. SAE CE Recovered % at L9
-new Chart(document.getElementById('cSae'), {
-  type: 'line',
-  data: {
-    labels: ['K=16', 'K=32', 'K=64'],
-    datasets: [
-      { label: 'Baseline', data: [97.58, 98.36, 98.94], borderColor: C1, backgroundColor: C1, tension: 0.2, borderWidth: 1.8 },
-      { label: 'WD+Drop',  data: [97.96, 98.65, 99.12], borderColor: C2, backgroundColor: C2, tension: 0.2, borderWidth: 2.0 },
-      { label: 'Naive Per-Layer', data: [95.61, 96.21, 97.32], borderColor: C3, backgroundColor: C3, borderDash: [4,3], tension: 0.2, borderWidth: 1.7 },
-      { label: 'Naive Joint', data: [96.47, 96.44, 97.20], borderColor: C4, backgroundColor: C4, borderDash: [4,3], tension: 0.2, borderWidth: 1.7 },
-      { label: 'Res ANNA+Unif', data: [97.60, 98.41, 98.96], borderColor: C5, backgroundColor: C5, tension: 0.2, borderWidth: 2.2 },
-      { label: 'MLP ANNA+Unif', data: [97.61, 98.40, 98.96], borderColor: C6, backgroundColor: C6, tension: 0.2, borderWidth: 2.2 },
-    ]
-  },
-  options: { ...commonOpts, scales: { x: { grid: { color: gridCol }, ticks: { color: muted } }, y: { min: 95.3, max: 99.4, grid: { color: gridCol }, ticks: { color: muted, callback: v => v.toFixed(1) + '%' } } } }
-});
-
-// 3. Pareto Scatter: Neuron AUROC (x) vs Val PPL (y)
-new Chart(document.getElementById('cPareto'), {
+// 1. Pareto: Val PPL vs Single-Neuron AUROC
+new Chart(document.getElementById('cParetoNeuron'), {
   type: 'scatter',
   data: {
     datasets: [
       { label: 'Baseline', data: [{x: 0.7947, y: 7.05}], backgroundColor: C1, borderColor: C1, pointRadius: 6 },
-      { label: 'WD+Drop',  data: [{x: 0.8472, y: 7.43}], backgroundColor: C2, borderColor: C2, pointRadius: 6 },
-      { label: 'Naive Per-Layer', data: [{x: 0.6537, y: 7.11}], backgroundColor: C3, borderColor: C3, pointRadius: 5.5, pointStyle: 'triangle' },
-      { label: 'Naive Joint', data: [{x: 0.6435, y: 7.11}], backgroundColor: C4, borderColor: C4, pointRadius: 5.5, pointStyle: 'triangle' },
-      { label: 'Res ANNA+Unif', data: [{x: 0.8129, y: 7.03}], backgroundColor: C5, borderColor: C5, pointRadius: 7, pointStyle: 'rectRot' },
-      { label: 'MLP ANNA+Unif', data: [{x: 0.8247, y: 7.06}], backgroundColor: C6, borderColor: C6, pointRadius: 7, pointStyle: 'rectRot' },
+      { label: 'WD+Drop', data: [{x: 0.8472, y: 7.43}], backgroundColor: C2, borderColor: C2, pointRadius: 6 },
+      { label: 'WD+Drop + ANNA', data: [{x: 0.8534, y: 7.50}], backgroundColor: C2, borderColor: fg, borderWidth: 1.5, pointRadius: 7, pointStyle: 'star' },
+      { label: 'Res ANNA+Unif (0.05)', data: [{x: 0.8129, y: 7.03}], backgroundColor: C5, borderColor: C5, pointRadius: 6, pointStyle: 'rectRot' },
+      { label: 'MLP ANNA+Unif (λ=0.05→0.30)', data: [{x: 0.8247, y: 7.06}, {x: 0.8530, y: 7.32}, {x: 0.8413, y: 7.58}], backgroundColor: C6, borderColor: C6, showLine: true, tension: 0.2, borderWidth: 2, pointRadius: 6, pointStyle: 'rectRot' },
+      { label: 'Naive ANNA (hack)', data: [{x: 0.6537, y: 7.11}, {x: 0.6435, y: 7.11}], backgroundColor: C3, borderColor: C3, pointRadius: 5, pointStyle: 'triangle' },
     ]
   },
   options: {
     ...commonOpts,
     scales: {
-      x: { min: 0.62, max: 0.87, grid: { color: gridCol }, ticks: { color: muted }, title: { display: true, text: 'Best Single-Neuron AUROC (higher = cleaner)', color: muted, font: { size: 10 } } },
-      y: { min: 6.98, max: 7.48, grid: { color: gridCol }, ticks: { color: muted }, title: { display: true, text: 'Val Perplexity (lower = better)', color: muted, font: { size: 10 } } }
+      x: { min: 0.62, max: 0.87, grid: { color: gridCol }, ticks: { color: muted }, title: { display: true, text: 'L9 Best Residual Neuron AUROC (higher = cleaner)', color: muted, font: { size: 10 } } },
+      y: { min: 6.98, max: 7.64, grid: { color: gridCol }, ticks: { color: muted }, title: { display: true, text: 'Val Perplexity (lower = better)', color: muted, font: { size: 10 } } }
     }
   }
 });
 
-// 4. Probes Bar Chart (all 6 arms)
-new Chart(document.getElementById('cProbe'), {
-  type: 'bar',
+// 2. Pareto: Val PPL vs Live SAE CE Recovery (L9 K=32)
+new Chart(document.getElementById('cParetoSae'), {
+  type: 'scatter',
   data: {
-    labels: ['Best Neuron', 'Raw Probe', 'SAE Probe'],
     datasets: [
-      { label: 'Baseline', data: [0.7947, 0.9939, 0.9712], backgroundColor: C1, borderRadius: 3 },
-      { label: 'WD+Drop',  data: [0.8472, 0.9969, 0.9728], backgroundColor: C2, borderRadius: 3 },
-      { label: 'Naive Per-L', data: [0.6537, 0.8803, 0.9814], backgroundColor: C3, borderRadius: 3 },
-      { label: 'Naive Joint', data: [0.6435, 0.9830, 0.9819], backgroundColor: C4, borderRadius: 3 },
-      { label: 'Res+Unif', data: [0.8129, 0.9933, 0.9704], backgroundColor: C5, borderRadius: 3 },
-      { label: 'MLP+Unif', data: [0.8247, 0.9935, 0.9691], backgroundColor: C6, borderRadius: 3 },
+      { label: 'Baseline', data: [{x: 98.36, y: 7.05}], backgroundColor: C1, borderColor: C1, pointRadius: 6 },
+      { label: 'WD+Drop', data: [{x: 98.65, y: 7.43}], backgroundColor: C2, borderColor: C2, pointRadius: 6 },
+      { label: 'WD+Drop + ANNA', data: [{x: 98.70, y: 7.50}], backgroundColor: C2, borderColor: fg, borderWidth: 1.5, pointRadius: 7, pointStyle: 'star' },
+      { label: 'Res ANNA+Unif (0.05)', data: [{x: 98.41, y: 7.03}], backgroundColor: C5, borderColor: C5, pointRadius: 6, pointStyle: 'rectRot' },
+      { label: 'MLP ANNA+Unif (λ=0.05→0.30)', data: [{x: 98.40, y: 7.06}, {x: 98.42, y: 7.32}, {x: 98.42, y: 7.58}], backgroundColor: C6, borderColor: C6, showLine: true, tension: 0.1, borderWidth: 2, pointRadius: 6, pointStyle: 'rectRot' },
+      { label: 'Naive ANNA (hack)', data: [{x: 96.21, y: 7.11}, {x: 96.44, y: 7.11}], backgroundColor: C3, borderColor: C3, pointRadius: 5, pointStyle: 'triangle' },
     ]
   },
-  options: { ...commonOpts, scales: { x: { grid: { display: false }, ticks: { color: muted } }, y: { min: 0.60, max: 1.02, grid: { color: gridCol }, ticks: { color: muted } } } }
+  options: {
+    ...commonOpts,
+    scales: {
+      x: { min: 96.0, max: 98.9, grid: { color: gridCol }, ticks: { color: muted, callback: v => v.toFixed(1)+'%' }, title: { display: true, text: 'L9 SAE K=32 Live CE Recovered % (higher = better)', color: muted, font: { size: 10 } } },
+      y: { min: 6.98, max: 7.64, grid: { color: gridCol }, ticks: { color: muted }, title: { display: true, text: 'Val Perplexity (lower = better)', color: muted, font: { size: 10 } } }
+    }
+  }
+});
+
+// 3. Lambda sweep curves
+new Chart(document.getElementById('cSweep'), {
+  type: 'line',
+  data: {
+    labels: ['λ=0 (Base)', 'λ=0.05', 'λ=0.15', 'λ=0.30'],
+    datasets: [
+      { label: 'L9 Res Neuron AUC', data: [0.7947, 0.8247, 0.8530, 0.8413], borderColor: C6, backgroundColor: C6, tension: 0.2, borderWidth: 2.2 },
+      { label: 'L9 MLP Neuron AUC', data: [null, 0.7574, 0.8030, 0.8348], borderColor: C5, backgroundColor: C5, tension: 0.2, borderWidth: 2.2 },
+      { label: 'L9 SAE K=32 R²',    data: [0.8205, 0.8486, 0.8992, 0.9126], borderColor: C2, backgroundColor: C2, borderDash: [4,3], tension: 0.2, borderWidth: 2 },
+    ]
+  },
+  options: {
+    ...commonOpts,
+    scales: {
+      x: { grid: { color: gridCol }, ticks: { color: muted } },
+      y: { min: 0.72, max: 0.94, grid: { color: gridCol }, ticks: { color: muted } }
+    }
+  }
+});
+
+// 4. Per-concept single MLP neuron AUROC
+new Chart(document.getElementById('cConcepts'), {
+  type: 'bar',
+  data: {
+    labels: ['Dialogue', 'Negation', 'Happy', 'Sad/Fear', 'Animal', 'Past Act'],
+    datasets: [
+      { label: 'MLP λ=0.05', data: [0.6475, 0.8356, 0.7959, 0.9097, 0.6716, 0.6841], backgroundColor: C1, borderRadius: 3 },
+      { label: 'MLP λ=0.15', data: [0.7240, 0.7642, 0.8630, 0.9364, 0.8397, 0.6908], backgroundColor: C6, borderRadius: 3 },
+      { label: 'MLP λ=0.30', data: [0.6020, 0.9492, 0.8742, 0.9411, 0.9778, 0.6643], backgroundColor: C5, borderRadius: 3 },
+      { label: 'WD+Drop+ANNA', data: [0.6296, 0.6607, 0.7693, 0.9565, 0.8935, 0.5941], backgroundColor: C2, borderRadius: 3 },
+    ]
+  },
+  options: {
+    ...commonOpts,
+    scales: {
+      x: { grid: { display: false }, ticks: { color: muted } },
+      y: { min: 0.50, max: 1.00, grid: { color: gridCol }, ticks: { color: muted } }
+    }
+  }
 });
 </script>
 </body>

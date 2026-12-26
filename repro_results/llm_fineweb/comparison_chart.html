@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FineWeb-Edu → WikiText-2 (OOD): 4-Arm Anti-Hack Joint ANNA vs Baselines</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --fg: var(--foreground, #e5e7eb);
+    --muted: var(--muted-foreground, #9ca3af);
+    --card-bg: var(--card, rgba(255,255,255,0.03));
+    --bdr: var(--border, rgba(255,255,255,0.12));
+    --c1: var(--chart-1, #60a5fa);
+    --c2: var(--chart-2, #34d399);
+    --c3: var(--chart-3, #f59e0b);
+    --c4: var(--chart-4, #f472b6);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    color: var(--fg);
+    font-family: var(--font-sans, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif);
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .kpi {
+    background: var(--card-bg);
+    border: 1px solid var(--bdr);
+    border-radius: var(--radius, 8px);
+    padding: 9px 11px;
+  }
+  .kpi .lbl { font-size: 11px; color: var(--muted); margin-bottom: 2px; }
+  .kpi .val { font-size: 13.5px; font-weight: 700; }
+  .kpi .note { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .panel {
+    background: var(--card-bg);
+    border: 1px solid var(--bdr);
+    border-radius: var(--radius, 10px);
+    padding: 16px;
+  }
+  .panel h3 { margin: 0 0 2px 0; font-size: 13px; font-weight: 600; color: var(--fg); }
+  .panel .sub { margin: 0 0 10px 0; font-size: 11px; color: var(--muted); }
+  .chart-wrap { position: relative; height: 235px; width: 100%; }
+  @media (max-width: 600px) {
+    .grid { grid-template-columns: 1fr; }
+    .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>
+</head>
+<body>
+  <div class="kpi-row">
+    <div class="kpi">
+      <div class="lbl"><span class="dot" style="background:var(--c1)"></span>Baseline</div>
+      <div class="val">OOD CE 6.55 ★</div>
+      <div class="note">Res 0.770 · MLP 0.782</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl"><span class="dot" style="background:var(--c2)"></span>WD + Dropout</div>
+      <div class="val">OOD CE 6.62</div>
+      <div class="note">Res 0.778 · MLP 0.727</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl"><span class="dot" style="background:var(--c3)"></span>MLP ANNA (λ=0.05)</div>
+      <div class="val">OOD CE 6.57 · SAE 0.964 ★</div>
+      <div class="note">Best OOD−Val gap (+1.514)</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl"><span class="dot" style="background:var(--c4)"></span>MLP ANNA (λ=0.15)</div>
+      <div class="val">Res 0.832 ★ · MLP 0.814 ★</div>
+      <div class="note">#1 L9 SAE CE<sub>rec</sub> (98.68%)</div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="panel">
+      <h3>1. L9 Live SAE CE Loss Recovered (%) vs Sparsity K</h3>
+      <p class="sub">On real web text, MLP ANNA λ=0.15 beats WD+Drop at every K (16, 32, 64)</p>
+      <div class="chart-wrap"><canvas id="cSae"></canvas></div>
+    </div>
+
+    <div class="panel">
+      <h3>2. Goodfire L9 Probes &amp; "Already Clean" Neuron Audit</h3>
+      <p class="sub">MLP ANNA λ=0.15 beats WD+Drop by +5.4 pts (Res) &amp; +8.7 pts (MLP)</p>
+      <div class="chart-wrap"><canvas id="cProbe"></canvas></div>
+    </div>
+
+    <div class="panel">
+      <h3>3. WikiText-2 OOD CE Training Curve (Steps 500–3000)</h3>
+      <p class="sub">1-epoch streaming FineWeb-Edu: zero overfitting, clean monotonic OOD drop</p>
+      <div class="chart-wrap"><canvas id="cOod"></canvas></div>
+    </div>
+
+    <div class="panel">
+      <h3>4. Per-Concept Single Residual Neuron AUROC (L9)</h3>
+      <p class="sub">6 general-English concepts on FineWeb-Edu validation</p>
+      <div class="chart-wrap"><canvas id="cConcept"></canvas></div>
+    </div>
+  </div>
+
+<script>
+const cs = getComputedStyle(document.documentElement);
+const fg = cs.getPropertyValue('--fg').trim() || '#e5e7eb';
+const muted = cs.getPropertyValue('--muted').trim() || '#9ca3af';
+const gridCol = 'rgba(148, 163, 184, 0.16)';
+const C1 = cs.getPropertyValue('--c1').trim() || '#60a5fa';
+const C2 = cs.getPropertyValue('--c2').trim() || '#34d399';
+const C3 = cs.getPropertyValue('--c3').trim() || '#f59e0b';
+const C4 = cs.getPropertyValue('--c4').trim() || '#f472b6';
+
+Chart.defaults.color = muted;
+Chart.defaults.font.size = 11;
+Chart.defaults.animation = false;
+
+const commonOpts = {
+  responsive: true,
+  maintainAspectRatio: false,
+  plugins: { legend: { labels: { color: fg, boxWidth: 9, padding: 7, font: { size: 10 } } } },
+  scales: {
+    x: { grid: { color: gridCol }, ticks: { color: muted } },
+    y: { grid: { color: gridCol }, ticks: { color: muted } }
+  }
+};
+
+// 1. L9 Live SAE CE Recovered %
+new Chart(document.getElementById('cSae'), {
+  type: 'line',
+  data: {
+    labels: ['K=16', 'K=32', 'K=64'],
+    datasets: [
+      { label: 'Baseline', data: [97.54, 98.43, 99.00], borderColor: C1, backgroundColor: C1, tension: 0.2, borderWidth: 2 },
+      { label: 'WD+Drop',  data: [97.76, 98.59, 99.11], borderColor: C2, backgroundColor: C2, tension: 0.2, borderWidth: 2 },
+      { label: 'MLP ANNA 0.05', data: [97.72, 98.52, 99.08], borderColor: C3, backgroundColor: C3, tension: 0.2, borderWidth: 2 },
+      { label: 'MLP ANNA 0.15', data: [97.87, 98.68, 99.18], borderColor: C4, backgroundColor: C4, tension: 0.2, borderWidth: 2.5 },
+    ]
+  },
+  options: { ...commonOpts, scales: { x: { grid: { color: gridCol }, ticks: { color: muted } }, y: { min: 97.4, max: 99.3, grid: { color: gridCol }, ticks: { color: muted, callback: v => v.toFixed(1)+'%' } } } }
+});
+
+// 2. Probes & Neuron Audit
+new Chart(document.getElementById('cProbe'), {
+  type: 'bar',
+  data: {
+    labels: ['Res Neuron', 'MLP Neuron', 'Raw Probe', 'SAE Probe'],
+    datasets: [
+      { label: 'Baseline', data: [0.7699, 0.7823, 0.9889, 0.9562], backgroundColor: C1, borderRadius: 3 },
+      { label: 'WD+Drop',  data: [0.7780, 0.7270, 0.9896, 0.9545], backgroundColor: C2, borderRadius: 3 },
+      { label: 'MLP ANNA 0.05', data: [0.7880, 0.7831, 0.9907, 0.9643], backgroundColor: C3, borderRadius: 3 },
+      { label: 'MLP ANNA 0.15', data: [0.8315, 0.8142, 0.9898, 0.9621], backgroundColor: C4, borderRadius: 3 },
+    ]
+  },
+  options: { ...commonOpts, scales: { x: { grid: { display: false }, ticks: { color: muted } }, y: { min: 0.68, max: 1.01, grid: { color: gridCol }, ticks: { color: muted } } } }
+});
+
+// 3. OOD CE Curve
+new Chart(document.getElementById('cOod'), {
+  type: 'line',
+  data: {
+    labels: ['500', '1000', '1500', '2000', '2500', '3000'],
+    datasets: [
+      { label: 'Baseline', data: [7.3361, 7.0551, 6.8203, 6.7002, 6.6075, 6.5539], borderColor: C1, backgroundColor: C1, tension: 0.25, borderWidth: 2 },
+      { label: 'WD+Drop',  data: [7.3877, 7.0852, 6.8956, 6.7605, 6.6619, 6.6224], borderColor: C2, backgroundColor: C2, tension: 0.25, borderWidth: 2 },
+      { label: 'MLP ANNA 0.05', data: [7.3603, 7.0609, 6.8197, 6.6978, 6.6226, 6.5731], borderColor: C3, backgroundColor: C3, tension: 0.25, borderWidth: 2 },
+      { label: 'MLP ANNA 0.15', data: [7.3658, 7.0978, 6.8757, 6.7622, 6.6754, 6.6384], borderColor: C4, backgroundColor: C4, tension: 0.25, borderWidth: 2 },
+    ]
+  },
+  options: { ...commonOpts, scales: { x: { grid: { color: gridCol }, ticks: { color: muted } }, y: { min: 6.5, max: 7.45, grid: { color: gridCol }, ticks: { color: muted } } } }
+});
+
+// 4. Per-Concept Single Residual Neuron AUROC
+new Chart(document.getElementById('cConcept'), {
+  type: 'bar',
+  data: {
+    labels: ['Numbers', 'Negation', 'Sci/Tech', 'History', 'Causal', 'Punct'],
+    datasets: [
+      { label: 'Baseline', data: [0.8257, 0.7304, 0.7007, 0.8008, 0.8501, 0.7117], backgroundColor: C1, borderRadius: 3 },
+      { label: 'WD+Drop',  data: [0.6883, 0.7717, 0.7732, 0.7824, 0.8416, 0.8107], backgroundColor: C2, borderRadius: 3 },
+      { label: 'MLP ANNA 0.05', data: [0.8652, 0.7486, 0.7294, 0.7799, 0.8581, 0.7466], backgroundColor: C3, borderRadius: 3 },
+      { label: 'MLP ANNA 0.15', data: [0.8906, 0.8160, 0.8212, 0.7949, 0.8900, 0.7764], backgroundColor: C4, borderRadius: 3 },
+    ]
+  },
+  options: { ...commonOpts, scales: { x: { grid: { display: false }, ticks: { color: muted } }, y: { min: 0.65, max: 0.95, grid: { color: gridCol }, ticks: { color: muted } } } }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,203 @@
+{
+  "phase1": {
+    "Base_Std": {
+      "name": "Base-Std",
+      "anna_lam": 0.0,
+      "fw_ce": 5.279277022679647,
+      "wt_ce": 6.801337862014771,
+      "nl_ce": 7.7492870410283405
+    },
+    "Base_ANNA": {
+      "name": "Base-ANNA",
+      "anna_lam": 0.15,
+      "fw_ce": 5.375886074701945,
+      "wt_ce": 6.861481968561808,
+      "nl_ce": 7.8348092317581175
+    }
+  },
+  "phase2": {
+    "Std_to_Plain_Rep10": {
+      "arm": "Std_to_Plain_Rep10",
+      "base": "Base-Std",
+      "phase2_anna_lam": 0.0,
+      "nl_ce": 3.5398685216903685,
+      "nl_gain": 4.209418519337972,
+      "fw_ce": 5.6224887609481815,
+      "fw_forgetting": 0.34321173826853446,
+      "ratio_fw": 12.265,
+      "wt_ce": 6.965151850382487,
+      "wt_forgetting": 0.16381398836771588,
+      "ratio_wt": 25.696,
+      "interp_L9": {
+        "eff_rank_L9": 141.97,
+        "sae_k32_r2": 0.8375,
+        "ce_rec_nl_pct": 97.95,
+        "ce_rec_en_pct": 98.61,
+        "res_neuron_avg": 0.83,
+        "mlp_neuron_avg": 0.7485,
+        "raw_probe_avg": 0.992,
+        "sae_probe_avg": 0.9778,
+        "per_concept": {
+          "dutch_vs_english": {
+            "res_neuron": 0.792,
+            "mlp_neuron": 0.6063,
+            "raw_probe": 0.9968,
+            "sae_probe": 0.9733
+          },
+          "numbers_qty": {
+            "res_neuron": 0.8581,
+            "mlp_neuron": 0.7615,
+            "raw_probe": 0.9715,
+            "sae_probe": 0.9562
+          },
+          "negation_bi": {
+            "res_neuron": 0.8611,
+            "mlp_neuron": 0.9324,
+            "raw_probe": 0.9982,
+            "sae_probe": 0.9918
+          },
+          "causal_bi": {
+            "res_neuron": 0.9459,
+            "mlp_neuron": 0.8934,
+            "raw_probe": 0.9917,
+            "sae_probe": 0.9916
+          },
+          "time_bi": {
+            "res_neuron": 0.7995,
+            "mlp_neuron": 0.6981,
+            "raw_probe": 0.9977,
+            "sae_probe": 0.9911
+          },
+          "punct_struct": {
+            "res_neuron": 0.7234,
+            "mlp_neuron": 0.5996,
+            "raw_probe": 0.9961,
+            "sae_probe": 0.9628
+          }
+        }
+      }
+    },
+    "ANNA_to_Plain_Rep10": {
+      "arm": "ANNA_to_Plain_Rep10",
+      "base": "Base-ANNA",
+      "phase2_anna_lam": 0.0,
+      "nl_ce": 3.6146085063616433,
+      "nl_gain": 4.220200725396474,
+      "fw_ce": 5.710425782203674,
+      "fw_forgetting": 0.33453970750172957,
+      "ratio_fw": 12.615,
+      "wt_ce": 7.0128652334213255,
+      "wt_forgetting": 0.15138326485951747,
+      "ratio_wt": 27.878,
+      "interp_L9": {
+        "eff_rank_L9": 131.06,
+        "sae_k32_r2": 0.8659,
+        "ce_rec_nl_pct": 98.2,
+        "ce_rec_en_pct": 98.86,
+        "res_neuron_avg": 0.8576,
+        "mlp_neuron_avg": 0.7897,
+        "raw_probe_avg": 0.9931,
+        "sae_probe_avg": 0.9813,
+        "per_concept": {
+          "dutch_vs_english": {
+            "res_neuron": 0.7949,
+            "mlp_neuron": 0.6749,
+            "raw_probe": 0.9976,
+            "sae_probe": 0.9811
+          },
+          "numbers_qty": {
+            "res_neuron": 0.9388,
+            "mlp_neuron": 0.6273,
+            "raw_probe": 0.9736,
+            "sae_probe": 0.9682
+          },
+          "negation_bi": {
+            "res_neuron": 0.9019,
+            "mlp_neuron": 0.8858,
+            "raw_probe": 0.9991,
+            "sae_probe": 0.9946
+          },
+          "causal_bi": {
+            "res_neuron": 0.9479,
+            "mlp_neuron": 0.9454,
+            "raw_probe": 0.9927,
+            "sae_probe": 0.9892
+          },
+          "time_bi": {
+            "res_neuron": 0.8066,
+            "mlp_neuron": 0.8485,
+            "raw_probe": 0.9968,
+            "sae_probe": 0.9934
+          },
+          "punct_struct": {
+            "res_neuron": 0.7557,
+            "mlp_neuron": 0.7562,
+            "raw_probe": 0.9986,
+            "sae_probe": 0.9615
+          }
+        }
+      }
+    },
+    "ANNA_to_ANNA_Rep10": {
+      "arm": "ANNA_to_ANNA_Rep10",
+      "base": "Base-ANNA",
+      "phase2_anna_lam": 0.15,
+      "nl_ce": 3.6847983757654825,
+      "nl_gain": 4.150010855992635,
+      "fw_ce": 5.723071042696635,
+      "fw_forgetting": 0.3471849679946901,
+      "ratio_fw": 11.953,
+      "wt_ce": 7.01750369866689,
+      "wt_forgetting": 0.15602173010508213,
+      "ratio_wt": 26.599,
+      "interp_L9": {
+        "eff_rank_L9": 99.81,
+        "sae_k32_r2": 0.9,
+        "ce_rec_nl_pct": 98.37,
+        "ce_rec_en_pct": 98.87,
+        "res_neuron_avg": 0.8705,
+        "mlp_neuron_avg": 0.7623,
+        "raw_probe_avg": 0.9911,
+        "sae_probe_avg": 0.9786,
+        "per_concept": {
+          "dutch_vs_english": {
+            "res_neuron": 0.7572,
+            "mlp_neuron": 0.4758,
+            "raw_probe": 0.9951,
+            "sae_probe": 0.9662
+          },
+          "numbers_qty": {
+            "res_neuron": 0.9464,
+            "mlp_neuron": 0.6463,
+            "raw_probe": 0.9639,
+            "sae_probe": 0.9423
+          },
+          "negation_bi": {
+            "res_neuron": 0.9109,
+            "mlp_neuron": 0.8774,
+            "raw_probe": 0.9977,
+            "sae_probe": 0.9946
+          },
+          "causal_bi": {
+            "res_neuron": 0.9545,
+            "mlp_neuron": 0.9547,
+            "raw_probe": 0.9949,
+            "sae_probe": 0.9905
+          },
+          "time_bi": {
+            "res_neuron": 0.8804,
+            "mlp_neuron": 0.8359,
+            "raw_probe": 0.9973,
+            "sae_probe": 0.9952
+          },
+          "punct_struct": {
+            "res_neuron": 0.7735,
+            "mlp_neuron": 0.7834,
+            "raw_probe": 0.998,
+            "sae_probe": 0.9826
+          }
+        }
+      }
+    }
+  }
+}

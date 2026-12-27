@@ -1,0 +1,40 @@
+{
+  "model": "HuggingFaceTB/SmolLM2-135M",
+  "task_a": "Salesforce/wikitext (wikitext-2-raw-v1 validation)",
+  "task_b": "codeparrot/codeparrot-clean-valid (4.1M train / 400k val tokens, 800 steps, B=16, LR=1e-4)",
+  "pretrained_ref": {
+    "py_val_ce": 1.8711,
+    "py_val_ppl": 6.50,
+    "en_ood_ce": 3.5522,
+    "en_ood_ppl": 34.89
+  },
+  "arms": {
+    "cpt_base": {
+      "py_val_ce": 1.8663, "py_val_ppl": 6.46, "py_gain": 0.0048,
+      "en_ood_ce": 3.7421, "en_ood_ppl": 42.19, "en_forgetting": 0.1899,
+      "eff_rank_L15": 1.16, "eff_rank_L24": 1.94,
+      "sae_L24_k32": {"ce_rec_py_pct": 94.8, "ce_rec_en_pct": 94.0, "r2": 0.9114, "dead_pct": 16.6},
+      "probes_L24": {"res_neuron": 0.6030, "mlp_neuron": 0.6690, "raw_100shot": 0.9747, "sae_100shot": 0.9222}
+    },
+    "cpt_drop": {
+      "py_val_ce": 2.0511, "py_val_ppl": 7.78, "py_gain": -0.1800,
+      "en_ood_ce": 3.8624, "en_ood_ppl": 47.58, "en_forgetting": 0.3102,
+      "eff_rank_L15": 1.20, "eff_rank_L24": 2.27,
+      "sae_L24_k32": {"ce_rec_py_pct": 96.5, "ce_rec_en_pct": 94.3, "r2": 0.9056, "dead_pct": 15.6},
+      "probes_L24": {"res_neuron": 0.5979, "mlp_neuron": 0.7133, "raw_100shot": 0.9767, "sae_100shot": 0.9173}
+    },
+    "cpt_anna_mlp": {
+      "py_val_ce": 1.8655, "py_val_ppl": 6.46, "py_gain": 0.0056,
+      "en_ood_ce": 3.7388, "en_ood_ppl": 42.05, "en_forgetting": 0.1866,
+      "eff_rank_L15": 1.16, "eff_rank_L24": 1.91,
+      "sae_L24_k32": {"ce_rec_py_pct": 94.7, "ce_rec_en_pct": 94.0, "r2": 0.9162, "dead_pct": 18.1},
+      "probes_L24": {"res_neuron": 0.6025, "mlp_neuron": 0.6747, "raw_100shot": 0.9754, "sae_100shot": 0.9263}
+    },
+    "cpt_anna_anchored": {
+      "py_val_ce": 1.8651, "py_val_ppl": 6.46, "py_gain": 0.0061,
+      "en_ood_ce": 3.7379, "en_ood_ppl": 42.01, "en_forgetting": 0.1857,
+      "eff_rank_L15": 1.16, "eff_rank_L24": 1.92,
+      "note": "Training & EffRank completed cleanly; L24 SAE/probe eval interrupted by local server restart."
+    }
+  }
+}

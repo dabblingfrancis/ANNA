@@ -12,7 +12,8 @@ Independent reproduction of [`the-puzzler/ANNA`](https://github.com/the-puzzler/
 | **2. Modular Grokking** (`136` runs) | Plain **`wd=0.3, drop=0.1`** groks in **3.0k median steps** (33× faster than the paper's `98.5k` baseline and 4.8× faster than ANNA's `14.5k`), and ANNA adds zero gain on top. Joint ANNA matches or trails Per-Layer ANNA on this 2-layer model. |
 | **3. TinyStories 12L GPT** (`15` arms) | **Discovery:** Naive residual-stream ANNA on Pre-Norm RMSNorm LLMs gets **reward-hacked** via antipodal `±u` spikes (`EffRank = 1.00`, fake SAE `R² = 0.9999`, exposed by Goodfire live CE-loss-recovered splicing). **Cure:** Adding **Wang & Isola Hypersphere Uniformity** on MLP hidden layers (`anna_mlp_lam015`) eliminates collapse (`EffRank = 46–83`), beats `wddrop` on Val PPL (`7.32` vs `7.43`), achieves **#1 final WikiText-2 OOD CE (`9.408`)**, and beats `wddrop` on single-neuron cleanliness (`0.853` vs `0.847`). |
 | **4. FineWeb-Edu 12L GPT** (`4` arms) | On real 1-epoch web text (underfitting regime), `baseline` wins raw OOD CE (`6.554`), while **`anna_mlp_lam015` sweeps L9 mechanistic interpretability**: **#1 L9 live SAE CE recovery at every $K \in \{16,32,64\}$** (`98.68%` at K=32), **#1 residual single-neuron AUROC (`0.832`, +6.2 pts over baseline / +5.4 pts over `wddrop`)**, and **#1 MLP single-neuron AUROC (`0.814`, +8.7 pts over `wddrop`)**. |
-| **5. SmolLM2-135M LoRA SFT & Continued Pretraining** (`8` arms) | In frozen-base LoRA SFT (Dolly-15k), ANNA beats plain `lora_base` on every metric, though `lora_drop` still wins SFT/OOD CE. In **full-weight Continued Pretraining** (English → Python), `cpt_drop` wrecks the pretrained `drop=0` model (`+0.310` forgetting, `-0.180` Python loss), whereas **Base-Anchored Joint ANNA (`cpt_anna_anchored`)** achieves **#1 Task B adaptation (`1.8651`) and #1 Task A retention (`+0.1857` forgetting)**. |
+| **5. SmolLM2-135M Post-Training** (`15` arms) | In frozen-base LoRA SFT (Dolly-15k), `lora_drop` wins SFT/OOD CE while ANNA beats `lora_base`. In mild Python CPT, `cpt_drop` wrecks the `drop=0` base (`+0.310` forgetting) while `cpt_anna_anchored` edges out `cpt_base` (`+0.1857` vs `+0.1899`). On **harsh English → Dutch CPT** (`7` arms), **`cpt_replay10` cuts forgetting by 62%** (`+0.316`, ratio `3.26`) and `cpt_kl_logit` by 51% (`+0.405`), whereas `cpt_anna_anchored` alone only cuts it by 4.6% (`+0.788`), and `cpt_replay10 + ANNA` is a statistical tie with `cpt_replay10`. |
+| **6. Clean-Base CL & Bilingual Interp** (`6` arms) | Pretraining `Base-ANNA` from scratch (FineWeb-Edu 2k steps) before Dutch CPT (800 steps) **does not** prevent catastrophic forgetting without replay (`+1.580` vs `+1.520`). With **10% English replay**, `ANNA_to_Plain_Rep10` slightly improves relative forgetting ratios (`27.88` vs `25.70` WT2) though `Std_to_Plain_Rep10` keeps lower absolute CE. **Headline:** ANNA's modular structure **survives 800 steps of plain AdamW fine-tuning** (`ANNA_to_Plain_Rep10` beats `Std_to_Plain_Rep10` on every L9 interp metric: `+4.1` pts MLP neuron, `+2.8` pts Res neuron), and `ANNA_to_ANNA_Rep10` hits `0.900` SAE $R^2$ and `0.871` Res neuron by merging Dutch/English into shared cross-lingual concept neurons. |
 
 ---
 
@@ -97,10 +98,50 @@ Independent reproduction of [`the-puzzler/ANNA`](https://github.com/the-puzzler/
 | `cpt_anna_mlp` (`λ=0.15`) | `1.8655` (`6.46`) | `+0.0056` | `3.7388` (`42.05`) | `+0.1866` | `94.7% / 94.0%` · **`0.9162`** | **`0.9263`** |
 | **`cpt_anna_anchored`** (`λ=0.15`) | **`1.8651` (`6.46`)** | **`+0.0061`** | **`3.7379` (`42.01`)** | **`+0.1857`** | *(eval interrupted by restart)* | — |
 
+### C. Harsh Continued Pretraining: English → Dutch Wikipedia (`repro_results/cpt_harsh/`, 7 Arms)
+SmolLM2-135M trained for 1,000 steps on Dutch Wikipedia (`wikimedia/wikipedia` `20231101.nl`, pretrained ref: NL CE `3.746`, EN WT2 CE `3.552`), comparing ANNA against strong SOTA anti-forgetting baselines (`10%` English replay and logit KL anchoring).
+
+| Arm | Dutch Val CE (`PPL`) | Dutch Gain (↑) | EN OOD CE (`PPL`) | EN Forgetting $\Delta$ (↓) | Gain / Forget (↑) | L24 EffRank | L24 SAE K=32 (NL/EN CE Rec / $R^2$) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `cpt_base` | **2.685** (`14.65`) | **+1.061** | 4.379 (`79.72`) | +0.826 | 1.284 | 78.5 | `95.1% / 91.5%` · `0.9709` |
+| `cpt_anna_anchored` (`λ=0.30`) | 2.697 (`14.84`) | +1.049 | 4.340 (`76.74`) | +0.788 | 1.330 | 64.4 | `95.0% / 91.6%` · `0.9751` |
+| `cpt_kl_logit` (`β=0.25`) | 2.709 (`15.01`) | +1.037 | 3.957 (`52.30`) | +0.405 | 2.562 | 73.4 | `94.8% / 92.3%` · `0.9734` |
+| `cpt_kl_plus_anna` (`β=0.25, λ=0.30`) | 2.732 (`15.36`) | +1.014 | 3.937 (`51.27`) | +0.385 | 2.635 | 61.7 | `94.7% / 92.4%` · **`0.9771`** |
+| **`cpt_replay10`** (`10%` EN) | 2.716 (`15.12`) | +1.030 | 3.868 (`47.86`) | +0.316 | 3.260 | 75.3 | `95.1% /` **`92.8%`** · `0.9717` |
+| **`cpt_replay10_anna015`** (`λ=0.15`) | 2.719 (`15.17`) | +1.027 | **3.866** (`47.77`) | **+0.314** | **3.267** | 68.1 | `95.0% / 92.6%` · `0.9732` |
+| `cpt_replay10_anna030` (`λ=0.30`) | 2.734 (`15.39`) | +1.012 | 3.873 (`48.06`) | +0.320 | 3.160 | 60.5 | `94.9% / 92.5%` · `0.9757` |
+
+- **Takeaway:** Under harsh domain shift, **10% replay (`-62%` forgetting) and logit KL (`-51%`) dominate**. Base-Anchored ANNA alone cuts forgetting by only `4.6%`, and adding ANNA on top of 10% replay (`cpt_replay10_anna015`) is a statistical tie (`+0.314` vs `+0.316`).
+
+---
+
+## 6. Clean-Base Continual Learning & Bilingual Interpretability (`repro_results/clean_base_cl/`, 6 Arms)
+
+To test whether pretraining a clean ANNA base from scratch (`Base-ANNA`, `λ=0.15, unif_w=0.5`, 2,000 steps FineWeb-Edu) helps continual learning or preserves interpretability through Phase 2 Dutch Wikipedia training (800 steps):
+
+### A. Without Replay (`clean_base_cl_results.json`)
+| Arm | Final NL CE (↓) | NL Gain (↑) | FW Forgetting $\Delta$ (↓) | Gain / FW Fgt (↑) | WT2 Forgetting $\Delta$ (↓) | Gain / WT2 Fgt (↑) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`Std_to_Plain`** | **3.492** | +4.257 | **+1.520** | **2.800** | **+1.045** | **4.075** |
+| `ANNA_to_Plain` | 3.560 | **+4.271** | +1.580 | 2.703 | +1.055 | 4.047 |
+| `ANNA_to_ANNA` (`λ=0.15`) | 3.633 | +4.198 | +1.580 | 2.658 | +1.091 | 3.848 |
+
+- **Falsified:** Without replay, an ANNA-pretrained base does *not* resist catastrophic forgetting — it forgets slightly more (`+1.580` vs `+1.520`).
+
+### B. With 10% English Replay + Bilingual Goodfire L9 Eval (`clean_base_replay_results.json`)
+| Arm | Final NL CE | NL Gain | FW Fgt $\Delta$ (Ratio) | WT2 Fgt $\Delta$ (Ratio) | L9 EffRank | L9 SAE K=32 (NL/EN CE Rec / $R^2$) | L9 Best Res / MLP Neuron | L9 Raw / SAE Probe |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `Std_to_Plain_Rep10` | **3.540** | +4.209 | +0.343 (`12.26`) | +0.164 (`25.70`) | 142.0 | `97.95% / 98.61%` · `0.8375` | `0.8300 / 0.7485` | `0.9920 / 0.9778` |
+| **`ANNA_to_Plain_Rep10`** | 3.615 | **+4.220** | **+0.335 (`12.61`)** | **+0.151 (`27.88`)** | 131.1 | `98.20% / 98.86%` · `0.8659` | `0.8576 /` **`0.7897`** | **`0.9931 / 0.9813`** |
+| **`ANNA_to_ANNA_Rep10`** | 3.685 | +4.150 | +0.347 (`11.95`) | +0.156 (`26.60`) | 99.8 | **`98.37% / 98.87%`** · **`0.9000`** | **`0.8705`** `/ 0.7623` | `0.9911 / 0.9786` |
+
+- **Takeaway:** With 10% replay, `ANNA_to_Plain_Rep10` slightly improves relative forgetting deltas (`2.5–8%` relative), though `Std_to_Plain_Rep10` retains lower absolute CE due to the Phase 1 pretraining gap (`5.279` vs `5.376`). However, **ANNA's interpretability advantage persists right through 800 steps of plain AdamW fine-tuning** (`ANNA_to_Plain_Rep10` beats `Std_to_Plain_Rep10` on every L9 metric, `+4.1` pts MLP neuron / `+2.8` pts Res neuron), and keeping ANNA on (`ANNA_to_ANNA_Rep10`) pushes SAE $R^2$ to `0.900` and Residual neuron AUROC to `0.871` by aligning shared bilingual concepts (`numbers`, `negation`, `causal`, `time`, `punct`) onto language-agnostic neurons (while `dutch_vs_english` single-neuron AUROC drops `0.795 → 0.757`).
+
 ---
 
 ## Practical Recommendations
 
 1. **Never run naive ANNA on Pre-Norm RMSNorm Transformers:** Pair it with **Hypersphere Uniformity** (`unif_w = 0.5`) and apply it to **SwiGLU MLP hidden layers** (`anna_mlp_unif_joint`) to eliminate antipodal `±u` rank-1 reward hacking.
-2. **Best use case for Anti-Hack Joint ANNA:** **Interpretability-by-design pretraining** (`λ = 0.05–0.15` on web-scale text, where it beats both `baseline` and `dropout` on L9 live SAEs, single-neuron monosemanticity, and SAE probes) and **full-weight continued pretraining** (where injecting dropout into a `drop=0` model breaks perplexity, while Base-Anchored ANNA improves both new-task learning and old-task retention).
-3. **Best use case for plain `WD + Dropout`:** Frozen-base **LoRA SFT** (where base weights can't reorganize) and small-transformer **grokking**.
+2. **Best use case for Anti-Hack Joint ANNA:** **Interpretability-by-design pretraining** (`λ = 0.05–0.15` on web-scale text, where it beats both `baseline` and `dropout` on L9 live SAEs, single-neuron monosemanticity, and SAE probes — and **that modular structure survives subsequent plain-AdamW fine-tuning** with replay).
+3. **Best use case for Continual Learning:** Use **data replay (10%)** or **logit KL anchoring** to prevent catastrophic forgetting; do not rely on ANNA alone for anti-forgetting (nor inject dropout into a `drop=0` pretrained model).
+4. **Best use case for plain `WD + Dropout`:** Frozen-base **LoRA SFT** (where base weights can't reorganize) and small-transformer **grokking**.

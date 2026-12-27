@@ -1,0 +1,136 @@
+{
+  "pretrained_ref": {
+    "nl_val_ce": 3.7458494758605956,
+    "en_ood_ce": 3.552238073348999
+  },
+  "arms": {
+    "cpt_replay10_anna015": {
+      "lm": {
+        "arm": "cpt_replay10_anna015",
+        "replay_frac": 0.1,
+        "anna_lam": 0.15,
+        "anchored": false,
+        "nl_val_ce": 2.7191799211502077,
+        "nl_val_ppl": 15.167878286958567,
+        "nl_gain": 1.026669554710388,
+        "en_ood_ce": 3.866492714881897,
+        "en_ood_ppl": 47.774532989979456,
+        "en_forgetting": 0.31425464153289795,
+        "gain_per_forgetting": 3.267,
+        "train_min": 10.34,
+        "history": [
+          {
+            "step": 250,
+            "nl_ce": 3.0026,
+            "nl_ppl": 20.14,
+            "nl_gain": 0.7433,
+            "en_ce": 3.7113,
+            "en_ppl": 40.91,
+            "en_forgetting": 0.1591,
+            "anna": 1.5564
+          },
+          {
+            "step": 500,
+            "nl_ce": 2.8363,
+            "nl_ppl": 17.05,
+            "nl_gain": 0.9096,
+            "en_ce": 3.8213,
+            "en_ppl": 45.67,
+            "en_forgetting": 0.2691,
+            "anna": 1.5388
+          },
+          {
+            "step": 750,
+            "nl_ce": 2.7565,
+            "nl_ppl": 15.74,
+            "nl_gain": 0.9894,
+            "en_ce": 3.8666,
+            "en_ppl": 47.78,
+            "en_forgetting": 0.3144,
+            "anna": 1.5306
+          },
+          {
+            "step": 1000,
+            "nl_ce": 2.7192,
+            "nl_ppl": 15.17,
+            "nl_gain": 1.0267,
+            "en_ce": 3.8665,
+            "en_ppl": 47.77,
+            "en_forgetting": 0.3143,
+            "anna": 1.5202
+          }
+        ]
+      },
+      "interp_L24": {
+        "eff_rank_L24": 68.11,
+        "sae_k32_r2": 0.9732,
+        "ce_rec_nl_pct": 94.97,
+        "ce_rec_en_pct": 92.58
+      }
+    },
+    "cpt_replay10_anna030": {
+      "lm": {
+        "arm": "cpt_replay10_anna030",
+        "replay_frac": 0.1,
+        "anna_lam": 0.3,
+        "anchored": false,
+        "nl_val_ce": 2.733768653869629,
+        "nl_val_ppl": 15.390780385414917,
+        "nl_gain": 1.0120808219909665,
+        "en_ood_ce": 3.8725463819503783,
+        "en_ood_ppl": 48.06462127008498,
+        "en_forgetting": 0.3203083086013794,
+        "gain_per_forgetting": 3.16,
+        "train_min": 10.6,
+        "history": [
+          {
+            "step": 250,
+            "nl_ce": 3.0169,
+            "nl_ppl": 20.43,
+            "nl_gain": 0.7289,
+            "en_ce": 3.716,
+            "en_ppl": 41.1,
+            "en_forgetting": 0.1638,
+            "anna": 1.4624
+          },
+          {
+            "step": 500,
+            "nl_ce": 2.8509,
+            "nl_ppl": 17.3,
+            "nl_gain": 0.8949,
+            "en_ce": 3.8263,
+            "en_ppl": 45.89,
+            "en_forgetting": 0.2741,
+            "anna": 1.4069
+          },
+          {
+            "step": 750,
+            "nl_ce": 2.7709,
+            "nl_ppl": 15.97,
+            "nl_gain": 0.975,
+            "en_ce": 3.8706,
+            "en_ppl": 47.97,
+            "en_forgetting": 0.3184,
+            "anna": 1.3859
+          },
+          {
+            "step": 1000,
+            "nl_ce": 2.7338,
+            "nl_ppl": 15.39,
+            "nl_gain": 1.0121,
+            "en_ce": 3.8725,
+            "en_ppl": 48.06,
+            "en_forgetting": 0.3203,
+            "anna": 1.3603
+          }
+        ]
+      },
+      "interp_L24": {
+        "eff_rank_L24": 60.45,
+        "sae_k32_r2": 0.9757,
+        "ce_rec_nl_pct": 94.93,
+        "ce_rec_en_pct": 92.49
+      }
+    }
+  }
+}

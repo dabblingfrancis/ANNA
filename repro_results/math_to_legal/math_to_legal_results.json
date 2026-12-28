@@ -1,0 +1,182 @@
+{
+  "config": {
+    "model": "HuggingFaceTB/SmolLM2-135M",
+    "steps": 800,
+    "B": 16,
+    "T": 256,
+    "math_train_tokens": 3923333,
+    "gpu": "Tesla T4",
+    "amp": "torch.float16"
+  },
+  "base_step0": {
+    "gsm8k_ce": 2.1045,
+    "scotus_ce": 2.7345,
+    "wt2_ce": 3.5404,
+    "casehold": {
+      "acc_pct": 23.0,
+      "gold_ce": 4.1595
+    },
+    "mmlu_logic_law": {
+      "acc_pct": 25.42,
+      "gold_ce": 4.6674,
+      "by_subject": {
+        "formal_logic": {
+          "acc_pct": 24.6,
+          "gold_ce": 4.8587
+        },
+        "jurisprudence": {
+          "acc_pct": 29.63,
+          "gold_ce": 5.388
+        },
+        "professional_law": {
+          "acc_pct": 22.5,
+          "gold_ce": 3.8181
+        }
+      }
+    }
+  },
+  "arms": {
+    "cpt_adamw": {
+      "arm": "cpt_adamw",
+      "use_muon": false,
+      "mode": "plain",
+      "aux_lam": 0.0,
+      "train_min": 6.14,
+      "eval": {
+        "gsm8k_ce": 1.2968,
+        "scotus_ce": 2.839,
+        "wt2_ce": 3.7254,
+        "casehold": {
+          "acc_pct": 22.5,
+          "gold_ce": 4.2929
+        },
+        "mmlu_logic_law": {
+          "acc_pct": 26.27,
+          "gold_ce": 4.8391
+        }
+      }
+    },
+    "cpt_adamw_jepa": {
+      "arm": "cpt_adamw_jepa",
+      "use_muon": false,
+      "mode": "jepa",
+      "aux_lam": 0.25,
+      "train_min": 6.94,
+      "eval": {
+        "gsm8k_ce": 1.2968,
+        "scotus_ce": 2.8393,
+        "wt2_ce": 3.7271,
+        "casehold": {
+          "acc_pct": 22.5,
+          "gold_ce": 4.2905
+        },
+        "mmlu_logic_law": {
+          "acc_pct": 26.55,
+          "gold_ce": 4.8241,
+          "by_subject": {
+            "formal_logic": {
+              "acc_pct": 30.16,
+              "gold_ce": 4.994
+            },
+            "jurisprudence": {
+              "acc_pct": 27.78,
+              "gold_ce": 5.5783
+            },
+            "professional_law": {
+              "acc_pct": 21.67,
+              "gold_ce": 3.967
+            }
+          }
+        }
+      }
+    },
+    "cpt_muon": {
+      "arm": "cpt_muon",
+      "use_muon": true,
+      "mode": "plain",
+      "aux_lam": 0.0,
+      "train_min": 12.93,
+      "eval": {
+        "gsm8k_ce": 1.268,
+        "scotus_ce": 2.9534,
+        "wt2_ce": 3.8438,
+        "casehold": {
+          "acc_pct": 22.5,
+          "gold_ce": 4.415
+        },
+        "mmlu_logic_law": {
+          "acc_pct": 25.99,
+          "gold_ce": 4.9984
+        }
+      }
+    },
+    "cpt_muon_jepa": {
+      "arm": "cpt_muon_jepa",
+      "use_muon": true,
+      "mode": "jepa",
+      "aux_lam": 0.25,
+      "train_min": 14.41,
+      "eval": {
+        "gsm8k_ce": 1.2677,
+        "scotus_ce": 2.9535,
+        "wt2_ce": 3.8429,
+        "casehold": {
+          "acc_pct": 22.5,
+          "gold_ce": 4.4127
+        },
+        "mmlu_logic_law": {
+          "acc_pct": 25.99,
+          "gold_ce": 5.005,
+          "by_subject": {
+            "formal_logic": {
+              "acc_pct": 26.98,
+              "gold_ce": 5.2
+            },
+            "jurisprudence": {
+              "acc_pct": 28.7,
+              "gold_ce": 5.7275
+            },
+            "professional_law": {
+              "acc_pct": 22.5,
+              "gold_ce": 4.15
+            }
+          }
+        }
+      }
+    },
+    "cpt_muon_anna": {
+      "arm": "cpt_muon_anna",
+      "use_muon": true,
+      "mode": "anna",
+      "aux_lam": 0.15,
+      "train_min": 14.33,
+      "eval": {
+        "gsm8k_ce": 1.2692,
+        "scotus_ce": 2.9607,
+        "wt2_ce": 3.8506,
+        "casehold": {
+          "acc_pct": 22.5,
+          "gold_ce": 4.4205
+        },
+        "mmlu_logic_law": {
+          "acc_pct": 26.55,
+          "gold_ce": 5.3678,
+          "by_subject": {
+            "formal_logic": {
+              "acc_pct": 26.98,
+              "gold_ce": 5.6537
+            },
+            "jurisprudence": {
+              "acc_pct": 28.7,
+              "gold_ce": 6.1856
+            },
+            "professional_law": {
+              "acc_pct": 24.17,
+              "gold_ce": 4.3315
+            }
+          }
+        }
+      }
+    }
+  }
+}
